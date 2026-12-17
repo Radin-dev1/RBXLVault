@@ -16,6 +16,8 @@
 
 ## The six views
 
+Open the [Copperback test sheet](../examples/copperback/README.md) for a complete set of six aligned views with known dimensions. The dragon below shows how to add three-quarter shots, close-ups and a player comparison.
+
 ![Red and gold dragon with matching angles, detail crops and a player scale marker](dragon-turnaround.webp)
 
 **R13 · Dragon turnaround.** Use this sheet for its coverage. It shows a side view, two three-quarter views, top and underside, detail crops and a scale comparison. Bellswin needs **both** straight side views. Generate the missing side using the same pose. Mark anything the uploads leave hidden as inferred.

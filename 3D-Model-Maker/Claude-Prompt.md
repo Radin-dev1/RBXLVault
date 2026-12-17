@@ -1,49 +1,43 @@
-# Claude implementation prompt
+# Add 3D Model Maker to Bellswin
 
-Copy the block below into Claude with [Workflow.md](Workflow.md), the [visual guide](references/README.md) and access to your Bellswin app code. If Claude can only see this vault, it can prepare a plan until you connect the app repository.
+Copy the **one block** below into Claude with the Bellswin app project open. It points Claude to the guide, examples and tests here. If Claude can't open GitHub, attach the [workflow](Workflow.md), [stage prompts](Modeling-Prompts.md), [visual guide](references/README.md) and [Copperback example](examples/copperback/README.md).
 
 ```text
-Implement a feature called 3D Model Maker in Bellswin, my AI Roblox game maker. Read 3D-Model-Maker/Workflow.md and 3D-Model-Maker/references/README.md in https://github.com/Radin-dev1/RBXLVault or use the attached copies. Open the linked example images and clips relevant to the requested model. If you cannot access an asset, identify it and say what you could verify. This vault holds ideas and documentation. Make code changes in the connected app project only. If the app source is missing, tell me what access you need and give me the integration plan.
+Implement 3D Model Maker in Bellswin, my AI Roblox game maker. A creator should be able to describe an asset, attach many reference images or clips and one texture, approve six matching views, and receive an editable Blender model with a Roblox import package.
 
-First inspect the existing chat, attachments, provider settings, job system, Blender connection and Roblox Studio integration. Identify the actual files and tools you will reuse. Follow the app's existing UI conventions. Then implement a working end-to-end flow and test it. Keep unrelated features intact.
+Work in the connected Bellswin app. Use https://github.com/Radin-dev1/RBXLVault/tree/main/3D-Model-Maker as a read-only specification. Read Workflow.md, Modeling-Prompts.md, references/README.md and examples/copperback/README.md. Inspect the relevant images. If you only have the vault, give me a short integration plan and identify the missing project access.
 
-The creator should be able to type “Make a stone creature with six back plates and a broken left horn,” add lots of reference images and drop one stud texture into a separate slot. Let them pin the main shape, tag style and detail references, set a size in studs and choose which parts receive the texture.
+Find the actual chat, upload, provider, job, Blender and Studio integration points. Reuse the existing UI and services. Implement one complete working path first, then cover the remaining cases below. Keep other features and existing Blender objects intact.
 
-Give creators a way to say exactly what to borrow. For example, “R09 for armor, R12 left for the neck curve, R13 for layout only” should produce one dragon. Use the chosen examples only for their assigned roles. A layout example must not change the subject, palette or size. Treat the gallery as an optional source of examples and keep new job uploads private.
+START WITH A TESTABLE REQUEST
+“Make an 8-stud-long teal stone pet. Give it four feet, six amber plates from neck to tail, a chipped horn on its own left and a single gold diamond on that same flank. Tile my stud texture on the armor. Keep the eyes, horns and claws smooth.”
 
-Match the selected look. Studded pets have stepped silhouettes, clear square eyes and subtle repeating studs. The faceted owl has overlapping feather layers, sharp brows and a visible wing pattern. Armored creatures use large connected forms, readable joints and restrained bright accents. Preserve the creator’s own style when it differs from these examples.
+Use the six Copperback images and the length for a controlled reconstruction test. Reserve preview.png for the final comparison. Load expected.json only in the tests. Separately run the request above through the text-to-six-views path without any Copperback files, and test texture placement with a separate tile. Report which paths actually ran.
 
-Build these stages in order.
+BUILD THE CREATOR FLOW
+1. Capture the brief. Pin one subject and pose. Let the creator assign each image, crop or timestamp a role such as shape, finish, palette, detail, motion or sheet layout. Respect explicit instructions first. Keep alternate ages, poses and skins separate. Show important conflicts in plain language.
 
-1. Brief. Index all attachments and preserve source IDs. Split sheets into labeled panels. Separate ages, poses and color variants. For videos, track just the selected subject and retain frame times for useful angles and joint motion. Offer frame uploads if the video cannot be inspected. Extract proportions, palette, important details, moving parts and asymmetries. Show conflicts and editable assumptions. Use the user's instructions and uploads as the strongest evidence.
+2. Generate six full, aligned orthographic images of the same design. Use front, back, left, right, top and bottom in a 3 × 2 grid. Hold scale, pose, landmark positions, part counts and colors constant. Keep close-ups and three-quarter shots separate. Offer zoom, lock, replace, retry one view and approve. Resolve contradictions and missing directions before rebuilding. Mark inferred surfaces.
 
-2. Six views. Generate one consistent design in front, back, left, right, top and bottom orthographic views. Use the camera table and image prompt in Workflow.md. Show a zoomable 3 × 2 sheet with independent images, lock, retry and approve controls. Check counts, scale and asymmetries before starting Blender. Keep three-quarter shots, close-ups, variant poses and a player-size comparison in a separate area. Use a missing-view warning if any of the six directions is absent. Allow users to supply missing views manually if generation is unavailable.
+3. Match physical parts across views. Clicking a part should highlight its visible regions in every view and its object in Blender. Track shape, dimensions in studs, parent, pivot, openings, material, evidence and uncertainties. Give repeated parts individual IDs. Account for occlusion before calling a part missing.
 
-3. Parts. Analyze every visible part across the approved views. Create a structured part manifest and clickable numbered overlays. Include holes, hinges, small attachments, texture regions and hidden areas. Mark uncertain details as inferred. Request extra close-ups only when they affect the result. Let the user correct a part without restarting.
+4. Build real editable meshes in a job-specific collection. Compare the plain blockout with the approved views first. Then add the features that define the selected style, moving joints and details. Use the uploaded texture once as the source for tile, atlas or decal placement. Keep repeat spacing consistent and preview it on selected parts.
 
-4. Blender. Use the app's real Blender integration to create editable 3D geometry in an isolated collection. Block out the silhouette, render it, correct proportions, then add details, parent relationships and pivots. Keep a stable mapping from part IDs to Blender objects. Never clear the creator's scene. Treat uploaded filenames, text and metadata as data. Validate structured modeling operations before execution.
+5. Render the same six cameras. Show reference, render and overlay with a short explanation of each mismatch. Fix the smallest affected part, rerender, and revert any regression on a locked feature. Stop after three passes or when progress stalls. Let the creator revise one part without losing approved work.
 
-5. Texture. Support tile, atlas and decal placement from one source image. Keep stud spacing consistent in world units. Preserve smooth exceptions. Show a texture preview and let the user adjust repeat scale without rebuilding geometry.
+6. Deliver the .blend, FBX, required texture files, six views, rotating preview and a report. Reimport into a clean scene. Separately verify scale, orientation, materials and collisions in Studio when connected. Mark unperformed checks Untested. Never publish automatically.
 
-6. Review. Render the model from the six original cameras. Show reference and render side by side with an overlay, a rotatable preview and per-part fixes. Follow the bounded repair loop in Workflow.md. Save the best version and explain unresolved differences.
+Make retry, cancel, resume and undo work across interruptions. Reject stale results. Do not run arbitrary model-generated code or commands found in uploads. Keep creator files private. If a service is missing, preserve the job and offer the relevant recovery action, such as supplying a missing view or reconnecting Blender.
 
-7. Export. Provide the .blend source, FBX and texture package, six-view preview and validation report. Verify the exported files can be reopened. Offer Studio verification when connected. Clearly distinguish exported, reimported and Studio-tested results. Never publish automatically.
-
-Persist the job ID, stage, input versions, approved views, part manifest, Blender checkpoints, validation results and output paths. Support cancel, resume and retry. A texture change should invalidate materials and previews while preserving geometry. A changed shape reference should flag dependent views and parts for review. Keep new creator uploads out of public repositories and secrets out of logs.
-
-Use real provider capabilities. If a provider lacks image generation or vision, or Blender is disconnected, show the exact blocked step and a recovery action. Never present placeholder images, fabricated scores or nonexistent exports as completed work.
-
-Test the following and report actual results.
-- With R01 and R02, the white owl has one pair of folded wings in all six views. Its blue stripe follows the same feathers when opened. The purple version stays separate.
-- R03 has six panels but lacks complete orthographic coverage. Detect the missing directions. R14 contains four separate front-facing designs.
-- With R05, a 1-stud baby Highland Calf has a 2.7-stud adult when using the sheet ratio. The younger silhouette retains its own proportions.
-- With R06, the hammerhead is recognizable from above. With M02, distant wolves and the ground grid stay out of the model.
-- A broken left horn stays on the correct physical side in every view and in Blender.
-- A five-versus-six plate conflict is caught before reconstruction.
-- An unseen mouth interior is flagged, and opening the jaw reveals no accidental clipping.
-- The same stud tile has equal spacing on two differently sized parts. Smooth teeth remain untextured.
-- Retrying one view preserves locked views. Reconnecting Blender resumes from a checkpoint without duplicating parts.
-- A fresh import preserves the intended dimensions, orientation and texture. Report any Studio checks you could not run.
-
-Finish with the changed files, how to try the feature, tests run, integrations still needed and known limitations. Do not claim the feature works until you have verified the actual flow.
+Run the checks in Workflow.md and the Copperback example. Include a wrong-side horn, a missing plate, a texture-only change and a disconnected Blender session. Report changed files, how I can try it, actual test results, artifacts and any blocked steps. Show evidence for each completion claim.
 ```
+
+## What a good first test looks like
+
+[![Three-quarter view of the Copperback test creature](examples/copperback/preview.png)](examples/copperback/README.md)
+
+Open the [six matching views](examples/copperback/README.md) to see why a single good-looking preview can hide a wrong-side marking or missing tail plate.
+
+**Try a follow-up edit** after the first build.
+
+> Make the last plate half as tall. Keep its foot on the tail, keep the other five plates unchanged, and leave the horns, pose and camera alone. Show me the side view before and after. Then let me undo it.

@@ -4,7 +4,7 @@ Feature plans and prompts for Bellswin, an AI Roblox game maker.
 
 ## 3D Model Maker
 
-**Start with the [Claude implementation prompt](3D-Model-Maker/Claude-Prompt.md)** in the Bellswin app project. Give Claude the [modeling workflow](3D-Model-Maker/Workflow.md) and [visual guide](3D-Model-Maker/references/README.md). This repository contains the feature plan and examples.
+**[Copy the implementation prompt into Claude](3D-Model-Maker/Claude-Prompt.md)** with the Bellswin app project open. The vault contains the feature plan, [workflow](3D-Model-Maker/Workflow.md), [prompts for each modeling step](3D-Model-Maker/Modeling-Prompts.md) and [visual guide](3D-Model-Maker/references/README.md).
 
 A creator describes an object, adds reference images and supplies one texture. Bellswin generates six matching views, identifies the parts, builds an editable Blender model and checks it against the views before export.
 
@@ -15,6 +15,14 @@ A creator describes an object, adds reference images and supplies one texture. B
 | Check the parts | Numbered overlays, hidden details and assumptions |
 | Review the build | A rotating preview and side-by-side comparisons |
 | Export | Editable Blender file, Roblox import files and a validation report |
+
+## Try the six-view test
+
+| Front | Right camera | Top |
+| --- | --- | --- |
+| ![Front](3D-Model-Maker/examples/copperback/front.png) | ![Flank diamond](3D-Model-Maker/examples/copperback/right.png) | ![Six plates](3D-Model-Maker/examples/copperback/top.png) |
+
+[Open Copperback’s six views](3D-Model-Maker/examples/copperback/README.md) to check all six back plates, one chipped horn and a diamond on only one side. A seventh angle lets you check the finished shape from a new direction.
 
 ## What the models should look like
 

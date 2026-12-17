@@ -1,10 +1,10 @@
 # 3D Model Maker workflow
 
-[Vault](../README.md) · [Prompt for Claude](Claude-Prompt.md) · [Visual guide](references/README.md)
+[Vault](../README.md) · [Prompt for Claude](Claude-Prompt.md) · [Visual guide](references/README.md) · [Stage prompts](Modeling-Prompts.md) · [Six-view test](examples/copperback/README.md)
 
 ## 1. Turn uploads into a design brief
 
-Accept a description, many reference images and one texture image in its own slot. Let users mark an image as **Shape**, **Style**, **Detail** or **Color**, crop to the relevant object and pin a primary shape reference. Give every upload a stable ID. Group duplicates and process large sets in batches, keeping the IDs and full-resolution originals for detail checks.
+Accept a description, many reference images and one texture image in its own slot. Let users mark an image as **Shape**, **Style**, **Detail**, **Color**, **Motion** or **Layout**, crop to the relevant object and pin a primary shape reference. Give every upload a stable ID. Group duplicates and process large sets in batches, keeping the IDs and full-resolution originals for detail checks.
 
 Use the [reference gallery](references/README.md) to identify what each example contributes. On a sheet, select the row, panel and variant as well as the file. Tag each panel by subject, age, pose, angle and role. Keep the original file ID and crop coordinates. A single file can contain several subjects or duplicate views.
 
@@ -16,7 +16,7 @@ Example brief — A squat four-legged stone creature, 8 studs long, with one bro
 
 ## 2. Generate one design from six directions
 
-Create a master design using the brief and pinned images. Use that same design as visual conditioning for every view. Keep the pose, dimensions, colors and part counts fixed. Generate six individually accessible images and display them in a 3 × 2 sheet. Keep labels and measurement guides on a separate overlay so they never become geometry.
+Create a master design using the brief and pinned images. Record the exact subject, pose, size, palette, counts, side-specific markings and permitted variations. Use the [view-generation and repair prompts](Modeling-Prompts.md#2-generate-a-view) with the same record for each image. Use that same design as visual conditioning for every view. Keep the pose, dimensions, colors and part counts fixed. Generate six individually accessible images and display them in a 3 × 2 sheet. Keep labels and measurement guides on a separate overlay so they never become geometry.
 
 Use orthographic projection, even diffuse lighting, a contrasting plain background, square canvases, consistent pixels per stud and enough margin for the longest dimension. Target 1024 × 1024 or higher per view when supported. No perspective, cast shadows, floor, scenery, cropping, text or dramatic pose changes.
 
@@ -33,13 +33,21 @@ All cameras look at the same bounding-box center. Left and right name the camera
 
 Use the [red dragon sheet](references/README.md#the-six-views) as a layout example. A close-up, a second pose and a three-quarter shot each belong in the detail area. They cannot fill a missing straight view. Show generated views and uploaded evidence with different badges. An approved generated view still contains design choices, so preserve the source of each decision.
 
+### Keep the camera honest
+
+Use one fixed target and one world-space span across all views and repair passes. For example, an 8-stud creature in a 10-stud square has 10% room at each end. At 1024 pixels the scale is 102.4 pixels per stud. A 4.3-stud-wide front view should occupy about 440 pixels. Enlarging that view to fill the frame would make the body look twice as wide.
+
+For each camera, screen right is the cross product of screen up and the direction from the target to the camera. From the common center, move a landmark along screen right and up, multiply each distance by the pixels per stud, then add the horizontal offset to the image center and subtract the vertical offset. Use this to check shared landmarks. Store an uploaded photo's crop, scale and orientation separately. Only measure it as an orthographic view if its projection supports that.
+
+See [Copperback’s six views](examples/copperback/README.md) for a measured example. If an output clips the subject, fix framing across the set or regenerate the drifting image. Never shrink a single view to hide a mismatch.
+
 ### Reusable image prompt
 
 > Draw the exact same {asset} from {view}, using {master_design} and {reference_ids}. Preserve {locked_features}, {pose}, {dimensions}, {palette} and all asymmetries. The camera looks from {camera_axis} toward the center with {up_axis} pointing up. Use a straight orthographic view. Show the entire object with clear boundaries between parts, uniform lighting and a plain {background} backdrop. Show only surfaces visible from this camera. Leave room around every extremity. Omit labels, grids, perspective, shadows, props and scenery.
 
 ### Review before reconstruction
 
-Compare opposite silhouettes after accounting for camera orientation. Check shared dimensions across adjacent views, count repeated parts and trace landmarks such as hinge centers, feet and horn tips. If the top shows five plates and the side shows six, fix the conflicting image using the pinned evidence. Never silently average the counts. Allow **Regenerate view**, **Lock view** and **Approve design**. Flag unresolved conflicts before proceeding.
+Compare opposite silhouettes after accounting for camera orientation. Check shared dimensions across adjacent views, count repeated parts and trace landmarks such as hinge centers, feet and horn tips. If the top shows five plates and the side shows six, first check whether one plate is hidden. If all six should be visible, fix the conflicting image using the pinned evidence. Never silently average the counts. Allow **Regenerate view**, **Lock view** and **Approve design**. Flag unresolved conflicts before proceeding.
 
 ## 3. Build a part inventory
 
@@ -102,6 +110,26 @@ Render six matching views with the same camera scale, plus a three-quarter previ
 
 Suggested starting checks are at least 90% silhouette intersection-over-union per view and landmark error below 3% of the canvas width. Intersection-over-union divides shared mask area by combined mask area. These are configurable review targets. A missing horn or blocked opening still fails even with a high score. If masks are unreliable, mark the metric unavailable and show manual review.
 
-Repair the largest mismatch first, rerender all affected views and retain the best checkpoint. Stop after three automatic repair passes or when progress stalls. Show remaining differences with **Edit part**, **Retry** and **Accept as is**. Keep approved parts locked unless the creator unlocks them.
+Check camera alignment first. A uniform offset in every part points to framing. A single displaced eye with a correct head outline points to a local edit. Fix required features before improving scores. Keep a before-and-after record of the affected IDs, the evidence, the edit and the results. Rerender all six views after geometry changes. Restore the last good checkpoint if a locked feature changes or a required check regresses. Stop after three automatic repair passes or when progress stalls. Show remaining differences with **Edit part**, **Retry** and **Accept as is**. Keep approved parts locked unless the creator unlocks them. A creator override is recorded separately from a passing test.
 
 Check normals, duplicate faces, unintended open edges, UVs, triangle count, scale, pivot placement and moving-part clearance. Prepare a simple collision plan. Export an editable .blend, an FBX import copy with its texture files, preview sheet and report listing assumptions, part IDs, dimensions, measurements and remaining issues. Reimport the export into a clean scene to check bounds and materials. When Roblox Studio is connected, verify scale, orientation, collisions and appearance there. Mark Studio checks **Untested** if unavailable.
+
+## 7. Verify the feature in the app
+
+Use a job ID, revision and input fingerprint for each stage. Save approved image IDs, part IDs, lock state, provider results, Blender checkpoints and artifact paths. Reuse the last complete stage after interruption. Before applying a result, check its revision against the current job. Reject late results from a canceled or superseded request.
+
+| Test | Expected behavior |
+| --- | --- |
+| Run [Copperback](examples/copperback/README.md) from text, then separately from six images | Report generation, reconstruction, edits and export independently. Keep the seventh camera out of the build inputs. |
+| Submit a six-panel ice dragon (R03) or four ape variants (R14) | Count distinct directions for the chosen pose and subject. Identify the missing views. |
+| Combine the white owl sheets R01 and R02 | Preserve one pair of wings, folded in the construction views. Unfolding carries the blue stripe with the feathers. Keep the violet skin separate. |
+| Select the R05 Highland Calf at a baby height of 1 stud | With the example ratio enabled, the adult is 2.7 studs tall and has distinct proportions. |
+| Select the R06 hammerhead or M02 wolf | Preserve the wide head in the top view. For the wolf, exclude background animals and floor. |
+| Start with a closed jaw, then rotate it open | Identify inferred interior surfaces. Check teeth and jaw clearance throughout the movement. |
+| Apply a one-stud tile to 8 × 3 and 2 × 1 stud panels | Count 8 × 3 and 2 × 1 repeats. Changing tile size updates only materials, previews and dependent exports. |
+| Lock five views, retry the sixth, then immediately undo | The five file hashes stay unchanged. A late provider response cannot replace the restored image. |
+| Disconnect Blender after the blockout and resume | Reuse matching object IDs. No duplicate limbs or changes to unrelated collections. |
+| Remove vision or image-generation access | Explain the unavailable step. Accept manually provided views or part data when possible. Never silently substitute a demo asset. |
+| Export, then reimport into a clean scene | Compare bounds, axes, materials, openings, pivots and required texture files. Report Studio checks separately. |
+
+For each test record **Passed**, **Failed**, **Blocked** or **Untested** with the compared inputs, observed result, evidence and the next fix. A saved FBX alone cannot establish a successful Studio import.

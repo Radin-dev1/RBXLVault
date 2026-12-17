@@ -1,0 +1,84 @@
+# Prompts for the modeling steps
+
+[Claude implementation prompt](Claude-Prompt.md) · [Workflow](Workflow.md) · [Visual examples](references/README.md) · [Six-view test](examples/copperback/README.md)
+
+Use these inside Bellswin. The [implementation prompt](Claude-Prompt.md) tells Claude how to build the feature. The prompts below describe the individual jobs an image or vision model performs. Replace the braces with job data and attach the referenced images at each step. Keep each result tied to its input revision.
+
+## 1. Read the references
+
+```text
+Read {creator_request} and inspect {reference_panels}. Identify the selected subject, pose, front direction, intended size and moving parts. Assign each panel or timestamp a role and name the exact feature it supports. Combine evidence only for matching subjects and poses.
+
+Return a short brief, a list of features to preserve, a list of uncertainties and the six directions still needed. Give each claim a source ID or mark it inferred. Separate geometry, surface color, lighting and scene props. Ask one focused question only when conflicting evidence changes the silhouette or how the asset works.
+```
+
+**Example.** “Use the folded white owl from R01, R02 for the stripe, R13 for layout.” The brief should keep two folded wings. R02 tells us where the stripe goes when those wings open. The purple owl, red scales and player silhouette stay out.
+
+## 2. Generate a view
+
+Use one shared design for the set. If a provider supports joint generation, request all six together and split them into independent files. Otherwise pass the same approved design, scale and matching landmarks into every request. A shared random seed alone cannot establish agreement.
+
+```text
+Show {subject} in the locked {pose} from {view}. Use {master_image}, {approved_features} and {role_scoped_references}. Camera position is {axis} relative to the center. Screen up is {up}. Use an orthographic camera covering {span_studs} studs across the square image.
+
+Keep these landmarks fixed in this view using {projected_landmarks}. Preserve the same part sizes, color boundaries and physical sides. Show only the surfaces visible from here. Keep the full silhouette inside the frame, including every extremity. Use even light and a plain contrasting background. Omit labels, outlines from the source sheet, cast shadows, props and grid lines.
+```
+
+For Copperback’s **right camera**, the nose points toward screen left. The near flank has a diamond. The taller, farther horn can rise above the nearer chipped horn. Do not shorten the far horn to make the chip more obvious.
+
+### Repair one conflicting view
+
+```text
+Revise only {view_id}. Keep {other_view_ids} locked. The current view shows {observed_error}. Use {evidence_ids} to restore {expected_feature} inside {region}. Preserve camera, framing, pose, palette and all unrelated features. Return the corrected view and flag anything the available evidence cannot resolve.
+```
+
+If the provider cannot constrain a local edit, generate a candidate and compare the whole view before accepting it. Keep the original if an unrelated feature changed.
+
+## 3. Match the parts
+
+```text
+Inspect {six_approved_views} together with {detail_references}. Assign one stable ID to each physical part. Match it across directions using attachments, landmarks and shape. For each view report visible, partly hidden, hidden or uncertain. Record a visible region only when pixels support it.
+
+For each part propose parent, local center, size, rotation, geometry, joint and pivot, surface, symmetry exceptions, evidence IDs and inferred fields. Identify required openings and gaps. Store unknown values as null. List conflicts separately. Do not count the same part twice because it appears in two views.
+```
+
+Use normalized image boxes in the order `[left, top, right, bottom]`, measured from the image’s top-left corner. Store 3D measurements in studs. A box around visible pixels gives only a lower bound on the size of a partially hidden part.
+
+## 4. Plan the Blender build
+
+```text
+Given {approved_parts}, {locked_ids}, {existing_objects} and {supported_operations}, propose an ordered set of changes. Begin with the main volumes. Place attachments in parent-local coordinates. Preserve gaps and silhouettes. Leave paint, highlights and fine repeating patterns for the materials pass. List the parts and required measurements that are still unresolved.
+
+Return structured operations supported by the host. Each change must name its target, parameters, dependencies and the view that can verify it. Never emit executable code, filesystem commands or arbitrary paths.
+```
+
+The app validates IDs, allowed operations, finite dimensions, parent cycles, locks and collection ownership. Its Blender integration executes validated changes, saves a checkpoint and returns real object IDs and renders. Render the blockout before asking for detail operations.
+
+| What the player notices | Build choice | How to check |
+| --- | --- | --- |
+| A feather tip, fang, horn or fin breaks the outline | Give it thickness and a real attachment | Inspect the profile and a three-quarter view |
+| A mouth opens or a wing folds | Give the moving part a pivot and clearance | Test both extremes and intermediate positions |
+| A stripe crosses a wing or shell | Map the marking across connected surfaces | Inspect both sides of the seam |
+| A stud pattern repeats across panels | Share the creator's image at a fixed physical size | Compare a small panel and a large panel side by side |
+| A dark patch appears in only one lit photograph | Keep it uncertain until another view supports it | Check a neutral render before adding color or cutting a hole |
+
+## 5. Diagnose a mismatch
+
+```text
+Compare {approved_views} with {renders}, {part_masks}, {measurements} and {locks}. Identify the largest meaningful mismatch. First check camera settings and pose, then part count and side, silhouette, attachment, color and texture. Separate actual measurement from visual judgment.
+
+Return the affected IDs, evidence, likely cause, smallest proposed change, protected IDs and the checks to rerun. If evidence is insufficient, request a particular angle or mark the detail inferred. Never invent a measurement. If a lock prevents the fix, explain what the creator would have to unlock.
+```
+
+**Example diagnosis.** “The right view has an empty flank. The left view shows the diamond. Both silhouettes still match. Move only the diamond to the creature’s left flank, then check both sides, the underside and the existing horn positions.”
+
+## 6. Apply an edit without starting over
+
+| Creator request | Change | Preserve and verify |
+| --- | --- | --- |
+| “Make the last plate half as tall.” | Shorten `plate_06` along its local height axis about the base. | Keep its attachment, the other five plates and the camera. Review all six projections. |
+| “Make the studs smaller.” | Reduce the tile's physical width and height on selected materials. | Keep the meshes, solid colors, smooth exceptions and part IDs. |
+| “Fix the bottom view.” | Replace only that view. Recheck the parts it supports. | Keep the five locked images. If the change disagrees with one, show the conflict. |
+| “Undo.” | Restore the previous accepted revision. | Discard late results from the rejected revision. Reuse unchanged files. |
+
+After any edit, mark affected exports stale until rebuilt. Show which checks passed, which failed and which still need review.
