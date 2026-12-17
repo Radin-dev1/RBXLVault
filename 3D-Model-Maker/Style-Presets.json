@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "detailLevels": [
+    "light",
+    "standard",
+    "high"
+  ],
+  "defaultDetail": "standard",
+  "styles": [
+    {
+      "id": "stud",
+      "label": "Stud",
+      "thumbnail": "examples/styles/stud.png",
+      "shape": "beveled-panels",
+      "surface": "square-stud-tile",
+      "defaults": {
+        "tileSizeStuds": 0.5,
+        "raisedStuds": false,
+        "excludeTags": [
+          "eye",
+          "tooth",
+          "claw"
+        ]
+      }
+    },
+    {
+      "id": "low-poly",
+      "label": "Low Poly",
+      "thumbnail": "examples/styles/low-poly.png",
+      "shape": "faceted",
+      "surface": "flat-shaded",
+      "defaults": {
+        "facetSize": "medium",
+        "taperTips": true
+      }
+    },
+    {
+      "id": "voxel",
+      "label": "Voxel",
+      "thumbnail": "examples/styles/voxel.png",
+      "shape": "cubic-grid",
+      "surface": "palette",
+      "defaults": {
+        "cellSizeStuds": 0.125,
+        "gridOriginStuds": [
+          0,
+          0,
+          0
+        ],
+        "mergeCoplanarWithinPart": true
+      }
+    },
+    {
+      "id": "smooth",
+      "label": "Smooth",
+      "thumbnail": "examples/styles/smooth.png",
+      "shape": "rounded",
+      "surface": "smooth-shaded",
+      "defaults": {
+        "bevelFractionOfShortestEdge": 0.15,
+        "maxSubdivisionLevels": 2,
+        "preserveCreases": true
+      }
+    },
+    {
+      "id": "blocky",
+      "label": "Classic Blocky",
+      "thumbnail": "examples/styles/blocky.png",
+      "shape": "large-boxes",
+      "surface": "solid-color",
+      "defaults": {
+        "blockSize": "large",
+        "bevelFractionOfShortestEdge": 0.025
+      }
+    },
+    {
+      "id": "armored",
+      "label": "Armored",
+      "thumbnail": "examples/styles/armored.png",
+      "shape": "fitted-plates",
+      "surface": "contrasting-trim",
+      "defaults": {
+        "coverage": "medium",
+        "thicknessStuds": 0.08,
+        "trimColor": "#FFAD29",
+        "checkJointClearance": true
+      }
+    }
+  ],
+  "exampleVariant": {
+    "sourceVersionId": "v1",
+    "sourceRevision": 3,
+    "versionId": "v2",
+    "styleId": "low-poly",
+    "detail": "standard",
+    "partOverrides": [
+      {
+        "selectByTag": "boot",
+        "surface": "square-stud-tile",
+        "tileSizeStuds": 0.5,
+        "textureId": "texture_01"
+      }
+    ]
+  }
+}

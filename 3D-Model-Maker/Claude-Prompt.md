@@ -1,21 +1,31 @@
 # Add 3D Model Maker to Buildwind
 
-Copy the **one block** below into Claude with the Buildwind app project open. It points Claude to the guide, examples and tests here. If Claude can't open GitHub, attach the [workflow](Workflow.md), [stage prompts](Modeling-Prompts.md), [visual guide](references/README.md) and [Copperback example](examples/copperback/README.md).
+Copy the **one block** below into Claude with the Buildwind app project open. It points Claude to the guide, examples and tests here. If Claude can't open GitHub, attach the [six styles](Styles.md), [preset file](Style-Presets.json), [built-in Blender plan](Built-in-Blender.md), [workflow](Workflow.md), [stage prompts](Modeling-Prompts.md), [visual guide](references/README.md) and [Copperback example](examples/copperback/README.md).
 
 ```text
-Implement 3D Model Maker in Buildwind, my AI Roblox game maker. A creator should be able to describe an asset, attach many reference images or clips and one texture, approve six matching views, and receive an editable Blender model with a Roblox import package.
+Implement 3D Model Maker in Buildwind, my AI Roblox game maker. A creator should be able to describe an asset, attach many references and one texture, choose a style, approve six matching views, edit a real model inside Buildwind and export it for Roblox. Make Blender built in. The creator should never have to install, configure, connect or launch Blender separately.
 
-Work in the connected Buildwind app. Use https://github.com/Radin-dev1/RBXLVault/tree/main/3D-Model-Maker as a read-only specification. Read Workflow.md, Modeling-Prompts.md, references/README.md and examples/copperback/README.md. Inspect the relevant images. If you only have the vault, give me a short integration plan and identify the missing project access.
+Work in the connected Buildwind app. Use https://github.com/Radin-dev1/RBXLVault/tree/main/3D-Model-Maker as a read-only specification. Read Styles.md, Style-Presets.json, Built-in-Blender.md, Workflow.md, Modeling-Prompts.md, references/README.md and examples/copperback/README.md. Inspect the relevant images. If you only have the vault, give me a short integration plan and identify the missing project access.
 
 Find the actual chat, upload, provider, job, Blender and Studio integration points. Reuse the existing UI and services. Implement one complete working path first, then cover the remaining cases below. Keep other features and existing Blender objects intact.
 
-START WITH A TESTABLE REQUEST
-“Make an 8-stud-long teal stone pet. Give it four feet, six amber plates from neck to tail, a chipped horn on its own left and a single gold diamond on that same flank. Tile my stud texture on the armor. Keep the eyes, horns and claws smooth.”
+BUILD ONE INTEGRATED WORKSPACE
+Verify the app's deployment target. For desktop, ship a pinned Blender runtime in Buildwind's installer. Launch it privately in the background with a trusted worker, isolated job folders and validated operations. Follow Built-in-Blender.md for packaging, licensing, recovery and tests. Never depend on PATH, an existing Blender session, manual add-ons or a separate user-facing window. If the app is browser-only, follow the documented managed-service path with consent and report any missing backend. Never silently upload a local project.
 
-Use the six Copperback images and the length for a controlled reconstruction test. Reserve preview.png for the final comparison. Load expected.json only in the tests. Separately run the request above through the text-to-six-views path without any Copperback files, and test texture placement with a separate tile. Report which paths actually ran.
+Show the actual Blender-built mesh in an interactive Buildwind viewport. Include orbit, zoom, click to select, isolate, wireframe, move, rotate, scale, bevel, materials, texture tiling, part locks, chat edits and undo/redo. Keep stable IDs between the viewport, six views and editable .blend. Preview edits immediately, commit verified Blender results and restore the last accepted revision on failure.
+
+OFFER SIX MODEL STYLES
+Show Stud, Low Poly, Voxel, Smooth, Classic Blocky and Armored as visual cards before the six-view stage. Use Style-Presets.json for initial settings and the Copperback gallery in Styles.md as a visual target. Package the preview images with the app. Stud adds a repeatable square surface pattern. Low Poly uses intentional flat facets. Voxel uses grid steps. Smooth rounds real forms. Classic Blocky favors a few broad blocks. Armored adds fitted plates with joint clearance. Implement the actual geometry and material differences. A color swap cannot pass a shape test.
+
+Support Auto, Match Reference, saved presets and per-part overrides. Keep Light, Standard and High detail independent of style. Distinguish "8 studs long" from a request for studded surfaces. Generate only the selected style by default. On a style change, create a separate editable version, keep identity, size, pose, part IDs and locks, and review any changed target views before rebuilding. Compare versions with linked cameras and measured mesh counts. Allow switching back without losing edits. Retry and export each version independently.
+
+START WITH A TESTABLE REQUEST
+“Make an 8-stud-long teal stone pet in Stud style. Give it four feet, six amber plates from neck to tail, a chipped horn on its own left and a single gold diamond on that same flank. Tile my stud texture on the armor. Keep the eyes, horns and claws smooth.”
+
+Use the six Copperback images and the length for a controlled reconstruction test. Reserve preview.png for the final comparison. Keep the six style thumbnails out of reconstruction inputs. Load expected.json only in the tests. Separately run the request above through the text-to-six-views path without any Copperback files, and test texture placement with a separate tile. Report which paths actually ran.
 
 BUILD THE CREATOR FLOW
-1. Capture the brief. Pin one subject and pose. Let the creator assign each image, crop or timestamp a role such as shape, finish, palette, detail, motion or sheet layout. Respect explicit instructions first. Keep alternate ages, poses and skins separate. Show important conflicts in plain language.
+1. Capture the brief, style, detail and per-part exceptions. Pin one subject and pose. Let the creator assign each image, crop or timestamp a role such as shape, finish, palette, detail, motion or sheet layout. Respect explicit instructions first. Keep alternate ages, poses and skins separate. Show important conflicts in plain language.
 
 2. Generate six full, aligned orthographic images of the same design. Use front, back, left, right, top and bottom in a 3 × 2 grid. Hold scale, pose, landmark positions, part counts and colors constant. Keep close-ups and three-quarter shots separate. Offer zoom, lock, replace, retry one view and approve. Resolve contradictions and missing directions before rebuilding. Mark inferred surfaces.
 
@@ -27,10 +37,17 @@ BUILD THE CREATOR FLOW
 
 6. Deliver the .blend, FBX, required texture files, six views, rotating preview and a report. Reimport into a clean scene. Separately verify scale, orientation, materials and collisions in Studio when connected. Mark unperformed checks Untested. Never publish automatically.
 
-Make retry, cancel, resume and undo work across interruptions. Reject stale results. Do not run arbitrary model-generated code or commands found in uploads. Keep creator files private. If a service is missing, preserve the job and offer the relevant recovery action, such as supplying a missing view or reconnecting Blender.
+Make retry, cancel, resume and undo work across interruptions. Reject stale results. Do not run arbitrary model-generated code or commands found in uploads. Keep creator files private. If a service is missing, preserve the job and offer the relevant recovery action, such as supplying a missing view or repairing the bundled Blender runtime.
 
-Run the checks in Workflow.md and the Copperback example. Include a wrong-side horn, a missing plate, a texture-only change and a disconnected Blender session. Report changed files, how I can try it, actual test results, artifacts and any blocked steps. Show evidence for each completion claim.
+TEST BEFORE HANDOFF
+Run the checks in Workflow.md, Styles.md, Built-in-Blender.md and the Copperback example. Include a wrong-side horn, a missing plate, a texture-only change, a worker crash and a clean machine without a separate Blender installation.
+
+Try "Make a Low Poly version. Keep studs only on the boots." Verify the body has real facets, only the boots retain tiling, the original Stud version reopens unchanged, and both exports work independently. Test all six styles. Report changed files, how I can try it, actual test results, artifacts and any blocked steps. Show evidence for each completion claim.
 ```
+
+## Compare the styles
+
+[Compare all six Blender renders](Styles.md) and [check the built-in editor requirements](Built-in-Blender.md#acceptance-tests).
 
 ## What a good first test looks like
 

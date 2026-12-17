@@ -14,6 +14,12 @@ Record the object's front, pose, target size in studs, moving parts, style and m
 
 Example brief — A squat four-legged stone creature, 8 studs long, with one broken horn on its own left, a hinged jaw, six back plates and a tiled stud texture on stone only. Keep the eyes and teeth smooth.
 
+### Pick a model style
+
+Show the [six visual presets](Styles.md) before making the sheet. Resolve Auto or Match Reference into an editable preset. Record its ID, detail, material settings and any per-part overrides. Treat size in studs and studded surfaces as independent instructions. Use one style recipe throughout the six views, part plan, Blender build and checks.
+
+A style change creates a new version with its own references, checkpoints and exports. Preserve the approved identity, size, pose, camera setup and locks. Reuse unaffected evidence, then review the changed targets. A simple texture edit can reuse the existing geometry.
+
 ## 2. Generate one design from six directions
 
 Create a master design using the brief and pinned images. Record the exact subject, pose, size, palette, counts, side-specific markings and permitted variations. Use the [view-generation and repair prompts](Modeling-Prompts.md#2-generate-a-view) with the same record for each image. Use that same design as visual conditioning for every view. Keep the pose, dimensions, colors and part counts fixed. Generate six individually accessible images and display them in a 3 × 2 sheet. Keep labels and measurement guides on a separate overlay so they never become geometry.
@@ -43,7 +49,7 @@ See [Copperback’s six views](examples/copperback/README.md) for a measured exa
 
 ### Reusable image prompt
 
-> Draw the exact same {asset} from {view}, using {master_design} and {reference_ids}. Preserve {locked_features}, {pose}, {dimensions}, {palette} and all asymmetries. The camera looks from {camera_axis} toward the center with {up_axis} pointing up. Use a straight orthographic view. Show the entire object with clear boundaries between parts, uniform lighting and a plain {background} backdrop. Show only surfaces visible from this camera. Leave room around every extremity. Omit labels, grids, perspective, shadows, props and scenery.
+> Draw the exact same {asset} from {view}, using {master_design} and {reference_ids}. Follow {style_id}, {detail_level} and {part_overrides} in every direction. Preserve {locked_features}, {pose}, {dimensions}, {palette} and all asymmetries. The camera looks from {camera_axis} toward the center with {up_axis} pointing up. Use a straight orthographic view. Show the entire object with clear boundaries between parts, uniform lighting and a plain {background} backdrop. Show only surfaces visible from this camera. Leave room around every extremity. Omit labels, grids, perspective, shadows, props and scenery.
 
 ### Review before reconstruction
 
@@ -91,10 +97,12 @@ Fill required measurements from the approved views before creating the part. Kee
 
 ## 4. Reconstruct in Blender
 
+Run the [bundled Blender worker](Built-in-Blender.md) inside the Buildwind workflow. Show its real mesh in the viewport and keep selection in sync with the part list, chat and six views. Save each accepted edit as a revision of the selected version.
+
 1. Create a dedicated collection for this job. Save a checkpoint and preserve unrelated scene objects. Set a documented conversion between studs and Blender units.
 2. Align the six reference planes outside the render collection. Use front and side measurements to place simple volumes. Cross-check the top and bottom for footprint, thickness and openings.
 3. Render the blockout from the same cameras. Fix major silhouette and scale differences before detailing. Flat image planes are only guides.
-4. Build each part with suitable primitives, extrusions, curves or custom meshes. Cut real openings where needed. Use small bevels for readable edges, mirror only verified symmetric parts and retain editable modifiers in the source file.
+4. Apply the [selected style](Styles.md#what-each-choice-builds) with suitable primitives, extrusions, curves or custom meshes. Keep editable groups and pivots when simplifying the export copy. Cut real openings where needed. Use small bevels for readable edges, mirror only verified symmetric parts and retain editable modifiers in the source file.
 5. Name objects by part ID. Parent parts and set pivots at joints. Test the jaw open and closed. Keep intentional seams and eliminate unintended gaps, floating pieces and overlapping faces.
 6. Save an editable checkpoint before preparing a separate export copy.
 
@@ -102,7 +110,7 @@ Fill required measurements from the approved views before creating the part. Kee
 
 Offer **Tile**, **Atlas** and **Decal** modes with a preview. A repeating stud texture should keep the same physical spacing across large and small faces. For example, with a one-stud tile an 8 × 3 stud face spans 8 × 3 UV repeats. Align adjacent patterns, check corners and avoid stretching. For an atlas, keep islands within their assigned regions. For a decal, preserve aspect ratio and place it only on the selected surface.
 
-Reuse the uploaded image across selected parts. Use solid material colors for surfaces that should stay smooth. Preserve the original file. Preview seams, orientation and repeat density on the export copy. If the target importer loses repeats or tint, bake the approved appearance to a derived atlas and label it as an export derivative. With no upload, use solid colors and let the creator add the texture later.
+Reuse the uploaded image across selected parts. Use solid material colors for surfaces that should stay smooth. Preserve the original file. Preview seams, orientation and repeat density on the export copy. If the target importer loses repeats or tint, bake the approved appearance to a derived atlas and label it as an export derivative. With no upload, use solid colors. For Stud surfaces, offer a labeled built-in tile that the creator can replace later.
 
 ## 6. Compare, repair and export
 
@@ -116,7 +124,7 @@ Check normals, duplicate faces, unintended open edges, UVs, triangle count, scal
 
 ## 7. Verify the feature in the app
 
-Use a job ID, revision and input fingerprint for each stage. Save approved image IDs, part IDs, lock state, provider results, Blender checkpoints and artifact paths. Reuse the last complete stage after interruption. Before applying a result, check its revision against the current job. Reject late results from a canceled or superseded request.
+Track project ID, version ID, job ID, revision and an input fingerprint including style settings for each stage. Save approved image IDs, part IDs, lock state, provider results, Blender checkpoints and artifact paths. Reuse the last complete stage after interruption. Before applying a result, check its revision against the current job. Reject late results from a canceled or superseded request.
 
 | Test | Expected behavior |
 | --- | --- |
@@ -128,7 +136,10 @@ Use a job ID, revision and input fingerprint for each stage. Save approved image
 | Start with a closed jaw, then rotate it open | Identify inferred interior surfaces. Check teeth and jaw clearance throughout the movement. |
 | Apply a one-stud tile to 8 × 3 and 2 × 1 stud panels | Count 8 × 3 and 2 × 1 repeats. Changing tile size updates only materials, previews and dependent exports. |
 | Lock five views, retry the sixth, then immediately undo | The five file hashes stay unchanged. A late provider response cannot replace the restored image. |
-| Disconnect Blender after the blockout and resume | Reuse matching object IDs. No duplicate limbs or changes to unrelated collections. |
+| On a clean install, use the [built-in editor tests](Built-in-Blender.md#acceptance-tests) | Generate, inspect, edit, undo and export without a separate Blender setup. |
+| Compare the [six presets](Styles.md) on one creature | All six looks differ as specified. The same required parts, sidedness, length and pose survive. |
+| Switch Stud to Low Poly with studded boots only | Confirm real facets and isolated boot tiling. Return to Stud and verify its checkpoint and export hashes. |
+| Interrupt the bundled Blender worker after the blockout and resume | Reuse matching object IDs. No duplicate limbs or changes to unrelated collections. |
 | Remove vision or image-generation access | Explain the unavailable step. Accept manually provided views or part data when possible. Never silently substitute a demo asset. |
 | Export, then reimport into a clean scene | Compare bounds, axes, materials, openings, pivots and required texture files. Report Studio checks separately. |
 

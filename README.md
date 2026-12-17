@@ -6,14 +6,29 @@ Feature plans and prompts for Buildwind, an AI Roblox game maker.
 
 **[Copy the implementation prompt into Claude](3D-Model-Maker/Claude-Prompt.md)** with the Buildwind app project open. The vault contains the feature plan, [workflow](3D-Model-Maker/Workflow.md), [prompts for each modeling step](3D-Model-Maker/Modeling-Prompts.md) and [visual guide](3D-Model-Maker/references/README.md).
 
-A creator describes an object, adds reference images and supplies one texture. Buildwind generates six matching views, identifies the parts, builds an editable Blender model and checks it against the views before export.
+The plan brings [Blender into Buildwind](3D-Model-Maker/Built-in-Blender.md). A creator can choose a style, approve six views, click a part to edit it and export for Roblox from one workspace. The proposed desktop installer includes Blender.
+
+## One creature in six styles
+
+| Stud | Low Poly | Voxel |
+| --- | --- | --- |
+| [![Stud Copperback](3D-Model-Maker/examples/styles/stud.png)](3D-Model-Maker/examples/styles/stud.png) | [![Low Poly Copperback](3D-Model-Maker/examples/styles/low-poly.png)](3D-Model-Maker/examples/styles/low-poly.png) | [![Voxel Copperback](3D-Model-Maker/examples/styles/voxel.png)](3D-Model-Maker/examples/styles/voxel.png) |
+
+| Smooth | Classic Blocky | Armored |
+| --- | --- | --- |
+| [![Smooth Copperback](3D-Model-Maker/examples/styles/smooth.png)](3D-Model-Maker/examples/styles/smooth.png) | [![Classic Blocky Copperback](3D-Model-Maker/examples/styles/blocky.png)](3D-Model-Maker/examples/styles/blocky.png) | [![Armored Copperback](3D-Model-Maker/examples/styles/armored.png)](3D-Model-Maker/examples/styles/armored.png) |
+
+[Explore the six styles](3D-Model-Maker/Styles.md) to see how the same eight-stud creature changes. Try “Make a Low Poly version and keep studs only on the boots.” The original stays editable.
+
+## Creator workflow
 
 | Creator action | What Buildwind shows |
 | --- | --- |
 | Describe the model and attach references | A brief with shape, style, size and texture choices |
+| Choose a style and detail level | Six presets, reference matching and per-part overrides |
 | Review the design | Front, back, left, right, top and bottom views with controls to fix one view |
 | Check the parts | Numbered overlays, hidden details and assumptions |
-| Review the build | A rotating preview and side-by-side comparisons |
+| Edit the build | Interactive viewport, part selection, chat edits, undo and version comparison |
 | Export | Editable Blender file, Roblox import files and a validation report |
 
 ## Try the six-view test

@@ -1,6 +1,6 @@
 # Buildwind 3D Model Maker · Visual guide
 
-[Vault](../../README.md) · [Claude prompt](../Claude-Prompt.md) · [Modeling workflow](../Workflow.md) · [Example requests](#example-requests)
+[Vault](../../README.md) · [Claude prompt](../Claude-Prompt.md) · [Modeling workflow](../Workflow.md) · [Six style previews](../Styles.md) · [Example requests](#example-requests)
 
 **Start with one subject, one pose and one finish.** A sheet can show the same creature at different ages, from several angles, or with new armor. Pick the panel that defines the shape. Assign the remaining panels a specific job, such as showing how a wing attaches or how a stripe wraps around a fin.
 
