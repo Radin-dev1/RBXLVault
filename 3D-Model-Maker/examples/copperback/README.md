@@ -4,6 +4,8 @@
 
 Can Buildwind rebuild one creature, keep its markings on the correct side and edit just one plate? These images come from a single original Blender scene built for this test. They illustrate the target output. The Buildwind feature still needs to be implemented and tested.
 
+For the version with an actual tiled stud image, open [Copperback in Stud style](../stud/README.md). The measurements and image hashes below belong to the original test.
+
 ## Six inputs
 
 Use these six transparent PNGs as the approved design. Each image is 1024 × 1024. Open any view at full size to inspect a detail.

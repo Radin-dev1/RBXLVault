@@ -110,7 +110,7 @@ Run the [bundled Blender worker](Built-in-Blender.md) inside the Buildwind workf
 
 Offer **Tile**, **Atlas** and **Decal** modes with a preview. A repeating stud texture should keep the same physical spacing across large and small faces. For example, with a one-stud tile an 8 × 3 stud face spans 8 × 3 UV repeats. Align adjacent patterns, check corners and avoid stretching. For an atlas, keep islands within their assigned regions. For a decal, preserve aspect ratio and place it only on the selected surface.
 
-Reuse the uploaded image across selected parts. Use solid material colors for surfaces that should stay smooth. Preserve the original file. Preview seams, orientation and repeat density on the export copy. If the target importer loses repeats or tint, bake the approved appearance to a derived atlas and label it as an export derivative. With no upload, use solid colors. For Stud surfaces, offer a labeled built-in tile that the creator can replace later.
+Reuse the uploaded image across selected parts. Use solid material colors for surfaces that should stay smooth. Preserve the original file. Preview seams, orientation and repeat density on the export copy. If the target importer loses repeats or tint, bake the approved appearance to a derived atlas and label it as an export derivative. For Stud, use an uploaded image first, then a packaged image. If neither exists, keep the surface solid and request the tile. Follow the [textured Copperback example](examples/stud/README.md) for the UV scale, alpha blend and packed-file check.
 
 ## 6. Compare, repair and export
 
@@ -134,6 +134,7 @@ Track project ID, version ID, job ID, revision and an input fingerprint includin
 | Select the R05 Highland Calf at a baby height of 1 stud | With the example ratio enabled, the adult is 2.7 studs tall and has distinct proportions. |
 | Select the R06 hammerhead or M02 wolf | Preserve the wide head in the top view. For the wolf, exclude background animals and floor. |
 | Start with a closed jaw, then rotate it open | Identify inferred interior surfaces. Check teeth and jaw clearance throughout the movement. |
+| Apply the 4 × 4 stud image to a 2.88 × 1.44 stud panel | See 8 × 4 studs from 2 × 1 image repeats. Reopen the packed file without the original image folder. The result must match. |
 | Apply a one-stud tile to 8 × 3 and 2 × 1 stud panels | Count 8 × 3 and 2 × 1 repeats. Changing tile size updates only materials, previews and dependent exports. |
 | Lock five views, retry the sixth, then immediately undo | The five file hashes stay unchanged. A late provider response cannot replace the restored image. |
 | On a clean install, use the [built-in editor tests](Built-in-Blender.md#acceptance-tests) | Generate, inspect, edit, undo and export without a separate Blender setup. |

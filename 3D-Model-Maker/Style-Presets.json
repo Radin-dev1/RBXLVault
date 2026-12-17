@@ -12,15 +12,38 @@
       "label": "Stud",
       "thumbnail": "examples/styles/stud.png",
       "shape": "beveled-panels",
-      "surface": "square-stud-tile",
+      "surface": "image-stud-tile",
       "defaults": {
-        "tileSizeStuds": 0.5,
+        "textureSlot": "stud",
+        "sourcePriority": [
+          "creatorUpload",
+          "bundledStudImage"
+        ],
+        "missingTexture": "requestImage",
+        "tileGrid": [
+          4,
+          4
+        ],
+        "studSpacing": 0.36,
+        "tileSizeStuds": 1.44,
+        "wrap": "REPEAT",
+        "blend": "tintedAlphaOverOpaque",
         "raisedStuds": false,
         "excludeTags": [
           "eye",
           "tooth",
-          "claw"
+          "horn",
+          "claw",
+          "gem"
         ]
+      },
+      "example": {
+        "imageName": "stud.webp",
+        "imageSize": [
+          894,
+          894
+        ],
+        "guide": "examples/stud/README.md"
       }
     },
     {
@@ -96,9 +119,14 @@
     "partOverrides": [
       {
         "selectByTag": "boot",
-        "surface": "square-stud-tile",
-        "tileSizeStuds": 0.5,
-        "textureId": "texture_01"
+        "surface": "image-stud-tile",
+        "tileSizeStuds": 1.44,
+        "textureId": "texture_01",
+        "tileGrid": [
+          4,
+          4
+        ],
+        "studSpacing": 0.36
       }
     ]
   }

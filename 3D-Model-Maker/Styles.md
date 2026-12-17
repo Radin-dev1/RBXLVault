@@ -14,11 +14,19 @@
 
 The pictures are style examples. Use the [original six views](examples/copperback/README.md) for the reconstruction test. Some of the plates disappear behind the shoulders at this angle.
 
+### Stud texture close-up
+
+[![Copperback with the original stud texture tiled on its teal armor](examples/styles/stud.png)](examples/stud/README.md)
+
+Copperback uses **stud.webp** on 44 parts. The original image has four studs across and four down. Repeating it every 1.44 studs puts neighboring centers 0.36 studs apart. The image supplies the bright and dark edges. The armor keeps its color underneath.
+
+[Inspect the six textured views and Blender material settings](examples/stud/README.md).
+
 ## What each choice builds
 
 | Preset | Shape and surface | Control in Buildwind | Check at gameplay distance |
 | --- | --- | --- | --- |
-| **Stud** | Build broad beveled panels. Repeat the square stud pattern across selected faces. Leave eyes, teeth and claws clean. | Tile size in studs, surface selection, optional raised studs | Tile spacing matches on a small boot and a large shoulder. The face stays readable. |
+| **Stud** | Build broad beveled panels. Map one real stud image across the chosen faces. Leave eyes, horns, teeth, gems and claws clean. | Image, stud spacing, tile alignment and surface selection | Tile spacing matches on a small boot and a large shoulder. The face stays readable. |
 | **Low Poly** | Shape the cheeks, shoulders and horns with purposeful flat planes. Taper the tips. Use larger faces on quiet areas. | Facet size, edge sharpness | A neutral gray render still shows the planes. The jaw and horns keep their outline. |
 | **Voxel** | Snap volumes to a shared cubic grid. Keep staircase edges and a limited palette. Merge adjacent coplanar faces within each part and remove interior faces inside that part. | Cell size in studs, grid origin | Steps show on the horn and tail. The feet and jaw can still move independently. |
 | **Smooth** | Round the big forms with bevels or subdivision. Use smooth normals and deliberate sharp creases. Keep facial markings crisp. | Roundness, subdivision limit | The skull curves in profile. Eyebrows and the mouth remain separate. |
@@ -31,7 +39,7 @@ The pictures are style examples. Use the [original six views](examples/copperbac
 
 1. **Style** shows the six cards above. **Auto** proposes a preset and gives one reason. **Match Reference** lets the creator pin a style image independently of the shape reference. Show the resolved preset and overrides before generation. An explicit selection wins over inference.
 2. **Detail** offers Light, Standard and High for every style. Change the amount of secondary geometry, bevel segments and texture resolution within the project's budget. Keep the chosen style, essential shapes, moving gaps and target dimensions. Show measured triangle and material counts once a build exists.
-3. **Texture** accepts one source image. Choose the parts, mapping mode and physical size. With Stud and no image, preview a built-in square pattern and label its source. The creator can replace it. Prefer a shared tile for repetition. Use real raised pieces for close-ups or silhouette detail and show their cost. Never apply both treatments to the same stud.
+3. **Texture** accepts one source image. Choose the parts, mapping mode and physical size. For Stud, prefer the creator's uploaded tile. Otherwise use the packaged stud image and show its name. If neither image is available, keep the base color, mark the texture missing and offer **Choose texture**. Never substitute generated dots, separate cubes or a pattern painted into the preview.
 4. **Generate** builds the selected version. **Compare styles** lets the creator select two or more looks, see the number of builds and start them deliberately. Keep a separate six-view set for each look. Show generated drafts separately from the finished Blender previews.
 5. **Save preset** stores a name, base style, overrides, detail and optional material settings. Reuse it for the next creature without copying the first creature's shape, images or private texture.
 
