@@ -1,10 +1,14 @@
 # 3D Model Maker workflow
 
-[Vault](../README.md) · [Prompt for Claude](Claude-Prompt.md)
+[Vault](../README.md) · [Prompt for Claude](Claude-Prompt.md) · [Visual guide](references/README.md)
 
 ## 1. Turn uploads into a design brief
 
 Accept a description, many reference images and one texture image in its own slot. Let users mark an image as **Shape**, **Style**, **Detail** or **Color**, crop to the relevant object and pin a primary shape reference. Give every upload a stable ID. Group duplicates and process large sets in batches, keeping the IDs and full-resolution originals for detail checks.
+
+Use the [reference gallery](references/README.md) to identify what each example contributes. On a sheet, select the row, panel and variant as well as the file. Tag each panel by subject, age, pose, angle and role. Keep the original file ID and crop coordinates. A single file can contain several subjects or duplicate views.
+
+For a video, pick clear frames at changes of angle or pose. Save the timestamp, subject and visible parts. Use a joint in motion to locate its pivot. Do not combine several instants into one pose. See the [clip timestamps](references/README.md#motion-and-turnarounds). If video analysis is unavailable, accept still frames in the same reference slots.
 
 Record the object's front, pose, target size in studs, moving parts, style and must-keep details. If the size is unknown, show a suggested dimension beside a scale guide. Ask about conflicts that would change the silhouette or function. Otherwise label the assumption and allow edits. Explicit creator instructions take priority, followed by pinned references, other relevant uploads and finally generated guesses.
 
@@ -26,6 +30,8 @@ Use orthographic projection, even diffuse lighting, a contrasting plain backgrou
 | Bottom | −Z | +Y | width × depth |
 
 All cameras look at the same bounding-box center. Left and right name the camera side in this coordinate system. Map character anatomy separately. A creature facing −Y has its own left on +X. The broken horn appears on the viewer's right in the front view and left in the back view.
+
+Use the [red dragon sheet](references/README.md#the-six-views) as a layout example. A close-up, a second pose and a three-quarter shot each belong in the detail area. They cannot fill a missing straight view. Show generated views and uploaded evidence with different badges. An approved generated view still contains design choices, so preserve the source of each decision.
 
 ### Reusable image prompt
 
@@ -49,6 +55,31 @@ For each part record its ID, parent, supporting views and source IDs, shape, dim
 | plate_01 … plate_06 | Six individually positioned wedges | Count from top, derive heights from side |
 
 Six views cannot reveal every recessed or internal surface. For the jaw, ask for an open-mouth reference if the interior matters. Otherwise propose a simple recessed interior tagged **Inferred**. A generated cutaway is a design suggestion. Keep it distinct from uploaded evidence.
+
+### Example of a part record
+
+This example uses the [owl sheets](references/README.md#faceted-owl). The shoulder center and dimensions remain unknown until the design is measured. Mirror only the geometry confirmed on both sides.
+
+```json
+{
+  "id": "wing_L",
+  "parent": "torso",
+  "side": "creature_left",
+  "pose": "folded",
+  "evidence": [
+    {"source": "R01", "panel": "upper left", "use": "folded silhouette"},
+    {"source": "R02", "panel": "upper left", "use": "stripe path and feather order in spread pose"}
+  ],
+  "shape": "overlapping tapered feather meshes",
+  "sizeStudsXYZ": null,
+  "centerParentStudsXYZ": null,
+  "pivot": {"location": "shoulder", "parentStudsXYZ": null, "status": "inferred"},
+  "surface": {"colors": ["white", "cobalt"], "useUploadedTexture": false},
+  "check": "Open the wing without duplicating feathers or breaking the stripe."
+}
+```
+
+Fill required measurements from the approved views before creating the part. Keep inferred values editable and show their supporting evidence. Never turn a missing dimension into a zero-sized mesh.
 
 ## 4. Reconstruct in Blender
 
