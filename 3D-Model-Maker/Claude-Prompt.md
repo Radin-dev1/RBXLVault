@@ -1,11 +1,11 @@
-# Add 3D Model Maker to Bellswin
+# Add 3D Model Maker to Buildwind
 
-Copy the **one block** below into Claude with the Bellswin app project open. It points Claude to the guide, examples and tests here. If Claude can't open GitHub, attach the [workflow](Workflow.md), [stage prompts](Modeling-Prompts.md), [visual guide](references/README.md) and [Copperback example](examples/copperback/README.md).
+Copy the **one block** below into Claude with the Buildwind app project open. It points Claude to the guide, examples and tests here. If Claude can't open GitHub, attach the [workflow](Workflow.md), [stage prompts](Modeling-Prompts.md), [visual guide](references/README.md) and [Copperback example](examples/copperback/README.md).
 
 ```text
-Implement 3D Model Maker in Bellswin, my AI Roblox game maker. A creator should be able to describe an asset, attach many reference images or clips and one texture, approve six matching views, and receive an editable Blender model with a Roblox import package.
+Implement 3D Model Maker in Buildwind, my AI Roblox game maker. A creator should be able to describe an asset, attach many reference images or clips and one texture, approve six matching views, and receive an editable Blender model with a Roblox import package.
 
-Work in the connected Bellswin app. Use https://github.com/Radin-dev1/RBXLVault/tree/main/3D-Model-Maker as a read-only specification. Read Workflow.md, Modeling-Prompts.md, references/README.md and examples/copperback/README.md. Inspect the relevant images. If you only have the vault, give me a short integration plan and identify the missing project access.
+Work in the connected Buildwind app. Use https://github.com/Radin-dev1/RBXLVault/tree/main/3D-Model-Maker as a read-only specification. Read Workflow.md, Modeling-Prompts.md, references/README.md and examples/copperback/README.md. Inspect the relevant images. If you only have the vault, give me a short integration plan and identify the missing project access.
 
 Find the actual chat, upload, provider, job, Blender and Studio integration points. Reuse the existing UI and services. Implement one complete working path first, then cover the remaining cases below. Keep other features and existing Blender objects intact.
 

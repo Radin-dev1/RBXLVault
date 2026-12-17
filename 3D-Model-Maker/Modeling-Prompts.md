@@ -2,7 +2,7 @@
 
 [Claude implementation prompt](Claude-Prompt.md) · [Workflow](Workflow.md) · [Visual examples](references/README.md) · [Six-view test](examples/copperback/README.md)
 
-Use these inside Bellswin. The [implementation prompt](Claude-Prompt.md) tells Claude how to build the feature. The prompts below describe the individual jobs an image or vision model performs. Replace the braces with job data and attach the referenced images at each step. Keep each result tied to its input revision.
+Use these inside Buildwind. The [implementation prompt](Claude-Prompt.md) tells Claude how to build the feature. The prompts below describe the individual jobs an image or vision model performs. Replace the braces with job data and attach the referenced images at each step. Keep each result tied to its input revision.
 
 ## 1. Read the references
 

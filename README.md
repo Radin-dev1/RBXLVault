@@ -1,14 +1,14 @@
 # RBXLVault
 
-Feature plans and prompts for Bellswin, an AI Roblox game maker.
+Feature plans and prompts for Buildwind, an AI Roblox game maker.
 
 ## 3D Model Maker
 
-**[Copy the implementation prompt into Claude](3D-Model-Maker/Claude-Prompt.md)** with the Bellswin app project open. The vault contains the feature plan, [workflow](3D-Model-Maker/Workflow.md), [prompts for each modeling step](3D-Model-Maker/Modeling-Prompts.md) and [visual guide](3D-Model-Maker/references/README.md).
+**[Copy the implementation prompt into Claude](3D-Model-Maker/Claude-Prompt.md)** with the Buildwind app project open. The vault contains the feature plan, [workflow](3D-Model-Maker/Workflow.md), [prompts for each modeling step](3D-Model-Maker/Modeling-Prompts.md) and [visual guide](3D-Model-Maker/references/README.md).
 
-A creator describes an object, adds reference images and supplies one texture. Bellswin generates six matching views, identifies the parts, builds an editable Blender model and checks it against the views before export.
+A creator describes an object, adds reference images and supplies one texture. Buildwind generates six matching views, identifies the parts, builds an editable Blender model and checks it against the views before export.
 
-| Creator action | What Bellswin shows |
+| Creator action | What Buildwind shows |
 | --- | --- |
 | Describe the model and attach references | A brief with shape, style, size and texture choices |
 | Review the design | Front, back, left, right, top and bottom views with controls to fix one view |

@@ -2,7 +2,7 @@
 
 [Claude prompt](../../Claude-Prompt.md) · [Workflow](../../Workflow.md) · [Expected measurements](expected.json)
 
-Can Bellswin rebuild one creature, keep its markings on the correct side and edit just one plate? These images come from a single original Blender scene built for this test. They illustrate the target output. The Bellswin feature still needs to be implemented and tested.
+Can Buildwind rebuild one creature, keep its markings on the correct side and edit just one plate? These images come from a single original Blender scene built for this test. They illustrate the target output. The Buildwind feature still needs to be implemented and tested.
 
 ## Six inputs
 
@@ -38,7 +38,7 @@ These are calibration measurements for the **input images**. For each PNG, count
 
 [expected.json](expected.json) records the cameras, image hashes, measurements and feature checks. Its top-view plate intervals are ordered from neck to tail. To reproduce them on this file, scan column 512 over rows 180–650 for opaque pixels whose red channel exceeds blue by more than 35. Use zero-based coordinates with the ending row excluded. That color test applies only to these reference pixels.
 
-## Three ways to test Bellswin
+## Three ways to test Buildwind
 
 | Test | Inputs | Evidence of success |
 | --- | --- | --- |

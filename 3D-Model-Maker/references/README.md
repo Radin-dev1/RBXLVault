@@ -1,4 +1,4 @@
-# Bellswin 3D Model Maker · Visual guide
+# Buildwind 3D Model Maker · Visual guide
 
 [Vault](../../README.md) · [Claude prompt](../Claude-Prompt.md) · [Modeling workflow](../Workflow.md) · [Example requests](#example-requests)
 
@@ -20,7 +20,7 @@ Open the [Copperback test sheet](../examples/copperback/README.md) for a complet
 
 ![Red and gold dragon with matching angles, detail crops and a player scale marker](dragon-turnaround.webp)
 
-**R13 · Dragon turnaround.** Use this sheet for its coverage. It shows a side view, two three-quarter views, top and underside, detail crops and a scale comparison. Bellswin needs **both** straight side views. Generate the missing side using the same pose. Mark anything the uploads leave hidden as inferred.
+**R13 · Dragon turnaround.** Use this sheet for its coverage. It shows a side view, two three-quarter views, top and underside, detail crops and a scale comparison. Buildwind needs **both** straight side views. Generate the missing side using the same pose. Mark anything the uploads leave hidden as inferred.
 
 | Front | Back | Left |
 | --- | --- | --- |
