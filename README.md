@@ -2,6 +2,12 @@
 
 Feature plans and prompts for Buildwind, an AI Roblox game maker.
 
+## Buildwind feature plan
+
+[Explore the 30 selected features](Buildwind/Feature-Plan.md) · [Copy the Buildwind prompt for Claude](Buildwind/Claude-Prompt.md)
+
+Each feature keeps its original number and includes an example request and a check. A suggested first project combines **1 Auto Rigging**, **2 AI Animation** and **18 Playable Character Maker** to turn a model into a character you can control.
+
 ## 3D Model Maker
 
 **[Copy the implementation prompt into Claude](3D-Model-Maker/Claude-Prompt.md)** with the Buildwind app project open. The vault contains the feature plan, [workflow](3D-Model-Maker/Workflow.md), [prompts for each modeling step](3D-Model-Maker/Modeling-Prompts.md) and [visual guide](3D-Model-Maker/references/README.md).

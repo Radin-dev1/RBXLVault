@@ -1,5 +1,7 @@
 # Add 3D Model Maker to Buildwind
 
+For rigging, animation, playable characters and the rest of the [30-feature plan](../Buildwind/Feature-Plan.md), use the [Buildwind prompt](../Buildwind/Claude-Prompt.md).
+
 Copy the **one block** below into Claude with the Buildwind app project open. It points Claude to the guide, examples and tests here. If Claude can't open GitHub, attach the [six styles](Styles.md), [preset file](Style-Presets.json), [built-in Blender plan](Built-in-Blender.md), [workflow](Workflow.md), [stage prompts](Modeling-Prompts.md), [visual guide](references/README.md) and [Copperback example](examples/copperback/README.md).
 
 ```text
