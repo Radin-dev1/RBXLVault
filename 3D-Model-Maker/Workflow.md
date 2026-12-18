@@ -12,7 +12,7 @@ For a video, pick clear frames at changes of angle or pose. Save the timestamp, 
 
 Record the object's front, pose, target size in studs, moving parts, style and must-keep details. If the size is unknown, show a suggested dimension beside a scale guide. Ask about conflicts that would change the silhouette or function. Otherwise label the assumption and allow edits. Explicit creator instructions take priority, followed by pinned references, other relevant uploads and finally generated guesses.
 
-Example brief — A squat four-legged stone creature, 8 studs long, with one broken horn on its own left, a hinged jaw, six back plates and a tiled stud texture on stone only. Keep the eyes and teeth smooth.
+Example brief — A squat four-legged stone creature, 8 studs long, with one broken horn on its own left, a hinged jaw, six back plates and a tiled stud texture across every part from the eye highlights to the foot pads.
 
 ### Pick a model style
 
@@ -110,7 +110,7 @@ Run the [bundled Blender worker](Built-in-Blender.md) inside the Buildwind workf
 
 Offer **Tile**, **Atlas** and **Decal** modes with a preview. A repeating stud texture should keep the same physical spacing across large and small faces. For example, with a one-stud tile an 8 × 3 stud face spans 8 × 3 UV repeats. Align adjacent patterns, check corners and avoid stretching. For an atlas, keep islands within their assigned regions. For a decal, preserve aspect ratio and place it only on the selected surface.
 
-Reuse the uploaded image across selected parts. Use solid material colors for surfaces that should stay smooth. Preserve the original file. Preview seams, orientation and repeat density on the export copy. If the target importer loses repeats or tint, bake the approved appearance to a derived atlas and label it as an export derivative. For Stud, use an uploaded image first, then a packaged image. If neither exists, keep the surface solid and request the tile. Follow the [textured Copperback example](examples/stud/README.md) for the UV scale, alpha blend and packed-file check.
+In Stud style, reuse one image on all faces of every mesh. Check bevels, thin parts, the underside and anything added by later edits. Fit the spacing to tiny features while preserving the tile aspect ratio. Tint each material independently. Preserve the original file. Preview seams, orientation and repeat density on the export copy. If the target importer loses repeats or tint, bake the approved appearance to a derived atlas and label it as an export derivative. For Stud, use an uploaded image first, then a packaged image. If neither exists, keep the surface solid and request the tile. Follow the [textured Copperback example](examples/stud/README.md) for the UV scale, alpha blend and packed-file check.
 
 ## 6. Compare, repair and export
 
@@ -139,7 +139,8 @@ Track project ID, version ID, job ID, revision and an input fingerprint includin
 | Lock five views, retry the sixth, then immediately undo | The five file hashes stay unchanged. A late provider response cannot replace the restored image. |
 | On a clean install, use the [built-in editor tests](Built-in-Blender.md#acceptance-tests) | Generate, inspect, edit, undo and export without a separate Blender setup. |
 | Compare the [six presets](Styles.md) on one creature | All six looks differ as specified. The same required parts, sidedness, length and pose survive. |
-| Switch Stud to Low Poly with studded boots only | Confirm real facets and isolated boot tiling. Return to Stud and verify its checkpoint and export hashes. |
+| Switch Stud to Low Poly while keeping the texture everywhere | Confirm the facets and complete texture coverage. Return to Stud and verify its checkpoint and export hashes. |
+| Add a fang and a beveled guard, then disconnect one material in a test copy | Both new parts inherit the image. The coverage check names the affected part and flags the incomplete version. |
 | Interrupt the bundled Blender worker after the blockout and resume | Reuse matching object IDs. No duplicate limbs or changes to unrelated collections. |
 | Remove vision or image-generation access | Explain the unavailable step. Accept manually provided views or part data when possible. Never silently substitute a demo asset. |
 | Export, then reimport into a clean scene | Compare bounds, axes, materials, openings, pivots and required texture files. Report Studio checks separately. |

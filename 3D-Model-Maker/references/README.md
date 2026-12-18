@@ -88,7 +88,7 @@ These are adult height divided by baby height for these examples. If a baby Rex 
 
 </details>
 
-**Surface.** Step the outline with actual geometry. Apply the single stud image at a consistent spacing on broad faces. Keep eye highlights, blush, tiny teeth and thin whiskers clean. Check that a small pet still reads clearly when the studs become too small to see.
+**Surface.** Step the outline with actual geometry. In Stud style, apply the same image to every part, including eye highlights, blush, tiny teeth and thin whiskers. Scale down the pattern on small features. Check the face close up and at gameplay distance.
 
 ## Aquarium
 
@@ -122,7 +122,7 @@ Start with the view a player will see looking down into the water. Then use the 
 | ![Charcoal dragon with violet horns, blade tail, jaws and spiral shoulder markings](rune-dragon.webp) | ![Navy mechanical sea creature with cyan seams on a circular stand](mechanical-leviathan.webp) | ![Brown stone golem with green shoulder crystals and an ivory skull and ribs](crystal-golem.webp) |
 | Layer the cheek armor around the bright eye slit. Separate the fanged jaws. Place the forehead gem between swept horns. Follow the segmented tail up to its blade. Keep the spiral glyphs on the armor as color detail. | Give the snout a broad hinge, carry cyan seams down the dark hull and balance the upturned flukes against the head. The stand, splash and light effects are optional separate elements. | Set the shoulder width and hanging arm length first. Build the skull and raised rib cage over the torso. Place uneven crystal clusters, hanging vines and dark fingers separately. Omit Blender’s grid, axes, origin and rig guides. |
 
-In all three, reserve the strongest contrast for the face and a few key details. Use the one texture on selected stone or armor panels. Keep sharp gem facets, readable markings and openings around moving joints. A repeated screen capture adds no new view evidence.
+In all three, reserve the strongest contrast for the face and a few key details. If the creator chooses Stud, map the one tile across the whole creature, including stone, armor, gems and markings. Keep sharp gem facets, readable markings and openings around moving joints. A repeated screen capture adds no new view evidence.
 
 ## Character variants
 
@@ -154,7 +154,7 @@ The two manticore uploads [roblox_manticore_start_stop_turn(1).mp4](manticore.mp
 
 **Baby and adult pets**
 
-> Make a baby Highland Calf 1 stud tall and an adult 2.7 studs tall. Use the bottom-middle pair in R05. Keep the orange fringe, dark hooves and cream horns. Give the baby a larger head relative to its body and fewer fur steps. Apply my stud tile on the coat only. Show one six-view sheet per age and a shared scale comparison.
+> Make a baby Highland Calf 1 stud tall and an adult 2.7 studs tall. Use the bottom-middle pair in R05. Keep the orange fringe, dark hooves and cream horns. Give the baby a larger head relative to its body and fewer fur steps. Apply my stud tile to both animals from horns to hooves. Show one six-view sheet per age and a shared scale comparison.
 
 **Armored dragon**
 

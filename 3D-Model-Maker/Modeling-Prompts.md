@@ -55,7 +55,7 @@ Given {approved_parts}, {locked_ids}, {existing_objects} and {supported_operatio
 
 Apply {style_recipe} to unlocked parts only. Respect {part_overrides} and {mesh_budget}. Keep the existing part IDs, pivots and attachment points. Assign new guards their own child IDs. If a request conflicts with a lock, report the affected part and keep it unchanged.
 
-For Stud surfaces, bind {texture_id} to the selected part IDs. Compute repeat size from {tile_grid} and {stud_spacing}. Mask the tinted overlay with image alpha and keep the material opaque. Keep bevels, facial features, claws, horns and protected parts clean. If the image is missing, request it. Never generate a mesh for each stud.
+For Stud, bind {texture_id} to every face of every mesh, including bevels, facial features, claws, horns and tiny details. Apply the same rule to new parts. Compute repeat size from {tile_grid} and {stud_spacing}. Fit tiny parts by reducing both UV repeat dimensions proportionally. Keep the base opaque and use image alpha to blend in the tinted detail. If the image is missing, request it. Respect locks and list unresolved conflicts. Check the actual Blender mesh and report total faces, covered faces and missing part IDs. Never generate a mesh for each stud.
 
 Return structured operations supported by the host. Each change must name its target, parameters, dependencies and the view that can verify it. Never emit executable code, filesystem commands or arbitrary paths.
 ```
@@ -90,7 +90,7 @@ Classify {edit_request} as an edit to the active version, a new style version or
 | --- | --- | --- |
 | “Make the last plate half as tall.” | Shorten `plate_06` along its local height axis about the base. | Keep its attachment, the other five plates and the camera. Review all six projections. |
 | “Try Voxel.” | Start a separate Voxel version. Review new target views, build stepped forms and compare at the same camera angle. | Preserve identity and the earlier model. Verify the jaw still opens. |
-| “Make the studs smaller.” | Reduce center spacing and recompute the image repeat width and height on the selected materials. | Keep the meshes, solid colors, smooth exceptions and part IDs. |
+| “Make the studs smaller.” | Reduce center spacing and recompute repeat dimensions across the whole Stud version. | Keep the meshes, original colors, full coverage and part IDs. |
 | “Fix the bottom view.” | Replace only that view. Recheck the parts it supports. | Keep the five locked images. If the change disagrees with one, show the conflict. |
 | “Undo.” | Restore the previous accepted revision. | Discard late results from the rejected revision. Reuse unchanged files. |
 

@@ -18,7 +18,7 @@ Use these six transparent PNGs as the approved design. Each image is 1024 × 102
 
 **Reconstruction request**
 
-> Rebuild this creature as editable parts. The nose-to-tail length is 8 studs. Match the six pictures, name each plate from neck to tail and preserve one-sided details. Show any uncertain attachments before finalizing. Keep the stud details off the eyes and claws.
+> Rebuild this creature as editable parts. The nose-to-tail length is 8 studs. Match the six pictures, name each plate from neck to tail and preserve one-sided details. Show any uncertain attachments before finalizing. Use these pictures for shape. For Stud style, cover every part as shown in the [textured version](../stud/README.md).
 
 ## What to check
 
@@ -57,4 +57,4 @@ Look from the front and the creature's left, with the camera above eye level. Th
 
 </details>
 
-The example uses solid colors and modeled square accents. To test the single-texture path, supply a tile separately, replace the small repeating accents on the selected panels with that tile, and check the spacing again. Avoid doubling the pattern.
+The example uses solid colors and modeled square accents. To test the single-texture path, supply a tile separately, remove the small repeated accents and tile the entire model. Check every face for coverage. Avoid doubling the pattern.

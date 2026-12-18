@@ -29,13 +29,12 @@
         "wrap": "REPEAT",
         "blend": "tintedAlphaOverOpaque",
         "raisedStuds": false,
-        "excludeTags": [
-          "eye",
-          "tooth",
-          "horn",
-          "claw",
-          "gem"
-        ]
+        "excludeTags": [],
+        "coverage": "allMeshFaces",
+        "includeBevels": true,
+        "fitSmallParts": true,
+        "textureNewParts": true,
+        "requireCompleteCoverage": true
       },
       "example": {
         "imageName": "stud.webp",
@@ -43,7 +42,10 @@
           894,
           894
         ],
-        "guide": "examples/stud/README.md"
+        "guide": "examples/stud/README.md",
+        "meshCount": 148,
+        "coveredFaceCount": 4436,
+        "sharedImageCount": 1
       }
     },
     {
@@ -114,20 +116,10 @@
     "sourceVersionId": "v1",
     "sourceRevision": 3,
     "versionId": "v2",
-    "styleId": "low-poly",
+    "styleId": "stud",
     "detail": "standard",
-    "partOverrides": [
-      {
-        "selectByTag": "boot",
-        "surface": "image-stud-tile",
-        "tileSizeStuds": 1.44,
-        "textureId": "texture_01",
-        "tileGrid": [
-          4,
-          4
-        ],
-        "studSpacing": 0.36
-      }
-    ]
+    "textureId": "texture_01",
+    "coverage": "allMeshFaces",
+    "partOverrides": []
   }
 }

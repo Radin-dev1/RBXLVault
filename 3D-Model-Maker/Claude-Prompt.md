@@ -20,14 +20,16 @@ Show Stud, Low Poly, Voxel, Smooth, Classic Blocky and Armored as visual cards b
 Support Auto, Match Reference, saved presets and per-part overrides. Keep Light, Standard and High detail independent of style. Distinguish "8 studs long" from a request for studded surfaces. Generate only the selected style by default. On a style change, create a separate editable version, keep identity, size, pose, part IDs and locks, and review any changed target views before rebuilding. Compare versions with linked cameras and measured mesh counts. Allow switching back without losing edits. Retry and export each version independently.
 
 USE THE ACTUAL STUD TEXTURE
-Prefer the creator's texture, then a packaged stud image. If both are missing, show Choose texture and leave the material pending. Never replace the image with cubes or a procedural grid. Use the same image for every selected surface. Read its grid size and preserve its physical spacing. For Copperback, stud.webp is a 4 by 4 tile. At 0.36 studs between neighboring centers the whole image repeats every 1.44 studs on both axes. Keep the teal material opaque and use the image alpha to blend in the tinted relief. Leave eyes, teeth, horns, gems and claws clean.
+Prefer the creator's texture, then a packaged stud image. If both are missing, show Choose texture and leave the material pending. Never replace the image with cubes or a procedural grid. For Stud, map the same real image onto every face of every mesh, including eyes, highlights, teeth, horns, gems, claws, bevels, undersides and newly added parts. Preserve the color of each part and blend the tinted relief with image alpha over an opaque base. Copperback uses a 4 by 4 image, stud.webp. Default to 0.36 studs between centers, or 1.44 studs per full image repeat. Reduce spacing proportionally on tiny parts to keep the pattern visible.
+
+Run the build in real Blender. Check the evaluated mesh after modifiers. Require valid UVs and a live texture connection on every face. List and repair omissions. If a lock blocks coverage, surface the conflict. Report covered and total faces before marking the model complete.
 
 Pack the image into the .blend. Reopen in a clean folder and verify the original image hash and the textured render. Preserve the appearance on the Roblox import copy. Bake an opaque color atlas if the exporter cannot carry the material. Report the Blender and Studio results separately.
 
 START WITH A TESTABLE REQUEST
-“Make an 8-stud-long teal stone pet in Stud style. Give it four feet, six amber plates from neck to tail, a chipped horn on its own left and a single gold diamond on that same flank. Tile my stud texture on the armor. Keep the eyes, horns and claws smooth.”
+“Make an 8-stud-long teal stone pet in Stud style. Give it four feet, six amber plates from neck to tail, a chipped horn on its own left and a single gold diamond on that same flank. Tile my stud texture on every part, including the eyes, horns and claws.”
 
-Use examples/copperback for the original reconstruction test and examples/stud for the textured version. Keep the two sets separate. Reserve preview.png for the final comparison. Keep the six style thumbnails out of reconstruction inputs. Load expected.json only in the tests. Separately run the request above through the text-to-six-views path without any Copperback files, and test the actual stud tile on the selected panels. Report which paths actually ran.
+Use examples/copperback for the original reconstruction test and examples/stud for the textured version. Keep the two sets separate. Reserve preview.png for the final comparison. Keep the six style thumbnails out of reconstruction inputs. Load expected.json only in the tests. Separately run the request above through the text-to-six-views path without any Copperback files, and test full coverage with the actual stud tile. Report which paths actually ran.
 
 BUILD THE CREATOR FLOW
 1. Capture the brief, style, detail and per-part exceptions. Pin one subject and pose. Let the creator assign each image, crop or timestamp a role such as shape, finish, palette, detail, motion or sheet layout. Respect explicit instructions first. Keep alternate ages, poses and skins separate. Show important conflicts in plain language.
@@ -36,7 +38,7 @@ BUILD THE CREATOR FLOW
 
 3. Match physical parts across views. Clicking a part should highlight its visible regions in every view and its object in Blender. Track shape, dimensions in studs, parent, pivot, openings, material, evidence and uncertainties. Give repeated parts individual IDs. Account for occlusion before calling a part missing.
 
-4. Build real editable meshes in a job-specific collection. Compare the plain blockout with the approved views first. Then add the features that define the selected style, moving joints and details. Use the uploaded texture once as the source for tile, atlas or decal placement. Keep repeat spacing consistent and preview it on selected parts.
+4. Build real editable meshes in a job-specific collection. Compare the plain blockout with the approved views first. Then add the features that define the selected style, moving joints and details. Use the uploaded texture once as the source for tile, atlas or decal placement. Preview the texture on the whole model and zoom in on small parts.
 
 5. Render the same six cameras. Show reference, render and overlay with a short explanation of each mismatch. Fix the smallest affected part, rerender, and revert any regression on a locked feature. Stop after three passes or when progress stalls. Let the creator revise one part without losing approved work.
 
@@ -47,7 +49,7 @@ Make retry, cancel, resume and undo work across interruptions. Reject stale resu
 TEST BEFORE HANDOFF
 Run the checks in Workflow.md, Styles.md, Built-in-Blender.md and the Copperback example. Include a wrong-side horn, a missing plate, a texture-only change, a worker crash and a clean machine without a separate Blender installation.
 
-Try "Make a Low Poly version. Keep studs only on the boots." Verify the body has real facets, only the boots retain tiling, the original Stud version reopens unchanged, and both exports work independently. Test all six styles. Report changed files, how I can try it, actual test results, artifacts and any blocked steps. Show evidence for each completion claim.
+Try "Make a Low Poly version. Keep studs on every part." Verify that the new facets all have the texture, the original Stud version reopens unchanged and both exports work independently. Add a small fang and verify it inherits the same image. Remove one texture assignment in a test copy and confirm the coverage check catches it. Test all six styles. Report changed files, how I can try it, actual test results, artifacts and any blocked steps. Show evidence for each completion claim.
 ```
 
 ## Compare the styles

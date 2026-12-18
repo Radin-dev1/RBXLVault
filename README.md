@@ -18,7 +18,7 @@ The plan brings [Blender into Buildwind](3D-Model-Maker/Built-in-Blender.md). A 
 | --- | --- | --- |
 | [![Smooth Copperback](3D-Model-Maker/examples/styles/smooth.png)](3D-Model-Maker/examples/styles/smooth.png) | [![Classic Blocky Copperback](3D-Model-Maker/examples/styles/blocky.png)](3D-Model-Maker/examples/styles/blocky.png) | [![Armored Copperback](3D-Model-Maker/examples/styles/armored.png)](3D-Model-Maker/examples/styles/armored.png) |
 
-[Inspect the real stud texture from six angles](3D-Model-Maker/examples/stud/README.md) or [explore the six styles](3D-Model-Maker/Styles.md) to see how the same eight-stud creature changes. Try “Make a Low Poly version and keep studs only on the boots.” The original stays editable.
+[See all 148 textured parts from six angles](3D-Model-Maker/examples/stud/README.md) or [explore the six styles](3D-Model-Maker/Styles.md) to see how the same eight-stud creature changes. Try “Make a Low Poly version and keep studs on every part.” The original stays editable.
 
 ## Creator workflow
 
