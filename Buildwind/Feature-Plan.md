@@ -26,6 +26,8 @@ For a Stud model, keep [the same texture on every part](../3D-Model-Maker/exampl
 
 ## Maps and buildings
 
+Use the [map lessons](../Map-Building/README.md) for layout, camera matching and player tests. For props inside a map, use the [3D matching guide](../3D-Model-Maker/Model-Trace/README.md).
+
 | ID | Feature | Try saying | What to build and verify |
 | --- | --- | --- | --- |
 | 5 | **Map Generator** | “Build a cliffside village with a market and two paths to the summit.” | Preview the layout before placing terrain, buildings and props. Both paths must reach the summit. Regenerating the market must leave locked buildings intact. |

@@ -114,6 +114,8 @@ In Stud style, reuse one image on all faces of every mesh. Check bevels, thin pa
 
 ## 6. Compare, repair and export
 
+For a precise reference match, use [Model Trace](Model-Trace/README.md). Keep the six design cameras and the original photo camera as separate checks. Freeze the selected thresholds before measuring changes. The [barrel example](Model-Trace/Barrel-Example.md) shows how to rebuild dependent pieces together.
+
 Render six matching views with the same camera scale, plus a three-quarter preview. Offer a reference/render slider and silhouette overlay. Compare outlines, landmark positions, part counts, color boundaries and texture spacing. Use masks for geometry checks so lighting changes do not trigger shape edits.
 
 Suggested starting checks are at least 90% silhouette intersection-over-union per view and landmark error below 3% of the canvas width. Intersection-over-union divides shared mask area by combined mask area. These are configurable review targets. A missing horn or blocked opening still fails even with a high score. If masks are unreliable, mark the metric unavailable and show manual review.

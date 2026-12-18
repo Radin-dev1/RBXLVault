@@ -1,0 +1,80 @@
+{"request":"Plan a town with a clear path from spawn to market","lesson":"Map-Building/Map-Layout.md","topic":"Map layout"}
+{"request":"Design a map layout from my top down sketch","lesson":"Map-Building/Map-Layout.md","topic":"Map layout"}
+{"request":"Make a dungeon with a key trapped behind a locked gate","lesson":"Map-Building/Map-Layout.md","topic":"Map layout"}
+{"request":"Generate a hillside village with separate routes to the summit","lesson":"Map-Building/Map-Layout.md","topic":"Map layout"}
+{"request":"Place a spawn and two landmarks in a hub","lesson":"Map-Building/Map-Layout.md","topic":"Map layout"}
+{"request":"Connect these puzzle rooms in a level","lesson":"Map-Building/Map-Layout.md","topic":"Map layout"}
+{"request":"Give my city a readable street layout","lesson":"Map-Building/Map-Layout.md","topic":"Map layout"}
+{"request":"Add a second path from the village to the market","lesson":"Map-Building/Map-Layout.md","topic":"Map layout"}
+{"request":"Rebuild this town square from a screenshot","lesson":"Map-Building/Screenshot-to-Map.md","topic":"Screenshot to map"}
+{"request":"Solve the camera for a cropped city street reference","lesson":"Map-Building/Screenshot-to-Map.md","topic":"Screenshot to map"}
+{"request":"Find vanishing points and the horizon in this photo of a building","lesson":"Map-Building/Screenshot-to-Map.md","topic":"Screenshot to map"}
+{"request":"Use a screenshot to place the plaza at the right scale","lesson":"Map-Building/Screenshot-to-Map.md","topic":"Screenshot to map"}
+{"request":"Project the street corners onto the ground plane","lesson":"Map-Building/Screenshot-to-Map.md","topic":"Screenshot to map"}
+{"request":"The buildings drift in my camera overlay","lesson":"Map-Building/Screenshot-to-Map.md","topic":"Screenshot to map"}
+{"request":"Align a perspective picture of a city with Blender","lesson":"Map-Building/Screenshot-to-Map.md","topic":"Screenshot to map"}
+{"request":"Measure a courtyard layout from one image","lesson":"Map-Building/Screenshot-to-Map.md","topic":"Screenshot to map"}
+{"request":"Construct a detailed two story house with a working entrance","lesson":"Map-Building/Blender-Buildings.md","topic":"Architecture in Blender"}
+{"request":"Create an editable building shell in Blender","lesson":"Map-Building/Blender-Buildings.md","topic":"Architecture in Blender"}
+{"request":"Model a curved roof and upturned eaves","lesson":"Map-Building/Blender-Buildings.md","topic":"Architecture in Blender"}
+{"request":"Lay out a bakery with rooms upstairs","lesson":"Map-Building/Blender-Buildings.md","topic":"Architecture in Blender"}
+{"request":"How should I place roof beams and rafters","lesson":"Map-Building/Blender-Buildings.md","topic":"Architecture in Blender"}
+{"request":"Add a hinged door and landing to a house","lesson":"Map-Building/Blender-Buildings.md","topic":"Architecture in Blender"}
+{"request":"Scale a Blender facade into Roblox studs","lesson":"Map-Building/Blender-Buildings.md","topic":"Architecture in Blender"}
+{"request":"Build a furnished interior with a stairway","lesson":"Map-Building/Blender-Buildings.md","topic":"Architecture in Blender"}
+{"request":"How wide is the shrine deck","lesson":"Map-Building/Shrine-Example.md","topic":"Shrine case study"}
+{"request":"Check the shrine camera against the four posts","lesson":"Map-Building/Shrine-Example.md","topic":"Shrine case study"}
+{"request":"Tell me about the temple gate in the example","lesson":"Map-Building/Shrine-Example.md","topic":"Shrine case study"}
+{"request":"Where is the shrine front wall blocked","lesson":"Map-Building/Shrine-Example.md","topic":"Shrine case study"}
+{"request":"What was the measured column error","lesson":"Map-Building/Shrine-Example.md","topic":"Shrine case study"}
+{"request":"Verify the shrine stairs and hall","lesson":"Map-Building/Shrine-Example.md","topic":"Shrine case study"}
+{"request":"Temple entrance ray tests","lesson":"Map-Building/Shrine-Example.md","topic":"Shrine case study"}
+{"request":"How was the shrine reconstruction checked in Blender","lesson":"Map-Building/Shrine-Example.md","topic":"Shrine case study"}
+{"request":"Keep my bridge safe when sculpting terrain","lesson":"Map-Building/Terrain-and-Roads.md","topic":"Terrain and roads"}
+{"request":"Cut a river below the bridge supports","lesson":"Map-Building/Terrain-and-Roads.md","topic":"Terrain and roads"}
+{"request":"Paint the creek and keep the bank unchanged","lesson":"Map-Building/Terrain-and-Roads.md","topic":"Terrain and roads"}
+{"request":"Connect a road across the hillside","lesson":"Map-Building/Terrain-and-Roads.md","topic":"Terrain and roads"}
+{"request":"Level the terrain below a foundation","lesson":"Map-Building/Terrain-and-Roads.md","topic":"Terrain and roads"}
+{"request":"How steep is my slope on a cliff road","lesson":"Map-Building/Terrain-and-Roads.md","topic":"Terrain and roads"}
+{"request":"Undo a terrain brush stroke without moving objects","lesson":"Map-Building/Terrain-and-Roads.md","topic":"Terrain and roads"}
+{"request":"Build a winding switchback up the mountain","lesson":"Map-Building/Terrain-and-Roads.md","topic":"Terrain and roads"}
+{"request":"Player gets stuck going through the door","lesson":"Map-Building/Playtest.md","topic":"Player movement"}
+{"request":"I cannot walk up the stairs","lesson":"Map-Building/Playtest.md","topic":"Player movement"}
+{"request":"My camera clips through the ceiling","lesson":"Map-Building/Playtest.md","topic":"Player movement"}
+{"request":"Collision breaks at a threshold","lesson":"Map-Building/Playtest.md","topic":"Player movement"}
+{"request":"My character falls through the bridge","lesson":"Map-Building/Playtest.md","topic":"Player movement"}
+{"request":"Test player movement after spawning","lesson":"Map-Building/Playtest.md","topic":"Player movement"}
+{"request":"Check a blocked doorway in Roblox Studio","lesson":"Map-Building/Playtest.md","topic":"Player movement"}
+{"request":"Why does my avatar catch on the railing","lesson":"Map-Building/Playtest.md","topic":"Player movement"}
+{"request":"Prepare six references for a monster model","lesson":"3D-Model-Maker/Model-Trace/Reference-Views.md","topic":"Reference cameras"}
+{"request":"The left view is flipped in my turnaround","lesson":"3D-Model-Maker/Model-Trace/Reference-Views.md","topic":"Reference cameras"}
+{"request":"Reconstruct an object from a single perspective photo","lesson":"3D-Model-Maker/Model-Trace/Reference-Views.md","topic":"Reference cameras"}
+{"request":"Find camera elevation from an ellipse","lesson":"3D-Model-Maker/Model-Trace/Reference-Views.md","topic":"Reference cameras"}
+{"request":"Set front back sides top and bottom views","lesson":"3D-Model-Maker/Model-Trace/Reference-Views.md","topic":"Reference cameras"}
+{"request":"Clean a noisy reference mask","lesson":"3D-Model-Maker/Model-Trace/Reference-Views.md","topic":"Reference cameras"}
+{"request":"Handle an unknown back when I have one photo","lesson":"3D-Model-Maker/Model-Trace/Reference-Views.md","topic":"Reference cameras"}
+{"request":"Count plates in different reference angles","lesson":"3D-Model-Maker/Model-Trace/Reference-Views.md","topic":"Reference cameras"}
+{"request":"Compare the silhouette overlap and aspect ratio","lesson":"3D-Model-Maker/Model-Trace/Compare-and-Repair.md","topic":"Model checks"}
+{"request":"Restore a previous revision of my model","lesson":"3D-Model-Maker/Model-Trace/Compare-and-Repair.md","topic":"Model checks"}
+{"request":"Reject a failed correction on a horn","lesson":"3D-Model-Maker/Model-Trace/Compare-and-Repair.md","topic":"Model checks"}
+{"request":"What does a low IoU score mean","lesson":"3D-Model-Maker/Model-Trace/Compare-and-Repair.md","topic":"Model checks"}
+{"request":"One piece got worse after editing in Blender","lesson":"3D-Model-Maker/Model-Trace/Compare-and-Repair.md","topic":"Model checks"}
+{"request":"Check the 3D model export in Studio","lesson":"3D-Model-Maker/Model-Trace/Compare-and-Repair.md","topic":"Model checks"}
+{"request":"Verify proportions of each block against a reference","lesson":"3D-Model-Maker/Model-Trace/Compare-and-Repair.md","topic":"Model checks"}
+{"request":"Repair the outline without moving locked parts","lesson":"3D-Model-Maker/Model-Trace/Compare-and-Repair.md","topic":"Model checks"}
+{"request":"How to fit the hoops to a barrel","lesson":"3D-Model-Maker/Model-Trace/Barrel-Example.md","topic":"Barrel case study"}
+{"request":"What is a stave and how does its shape change","lesson":"3D-Model-Maker/Model-Trace/Barrel-Example.md","topic":"Barrel case study"}
+{"request":"Make the wooden boards look less ribbed","lesson":"3D-Model-Maker/Model-Trace/Barrel-Example.md","topic":"Barrel case study"}
+{"request":"Change barrel profile with a radius equation","lesson":"3D-Model-Maker/Model-Trace/Barrel-Example.md","topic":"Barrel case study"}
+{"request":"Procedural barrel lid and bands","lesson":"3D-Model-Maker/Model-Trace/Barrel-Example.md","topic":"Barrel case study"}
+{"request":"Adjust the curved sides of a cask","lesson":"3D-Model-Maker/Model-Trace/Barrel-Example.md","topic":"Barrel case study"}
+{"request":"Model an oak barrel from a photo","lesson":"3D-Model-Maker/Model-Trace/Barrel-Example.md","topic":"Barrel case study"}
+{"request":"Keep the metal rings tight to a rounded prop","lesson":"3D-Model-Maker/Model-Trace/Barrel-Example.md","topic":"Barrel case study"}
+{"request":"Put the real stud image onto all parts","lesson":"3D-Model-Maker/Model-Trace/Texture-Checks.md","topic":"Textures and studs"}
+{"request":"Check every face for missing studs","lesson":"3D-Model-Maker/Model-Trace/Texture-Checks.md","topic":"Textures and studs"}
+{"request":"The painted stripes have the wrong colors","lesson":"3D-Model-Maker/Model-Trace/Texture-Checks.md","topic":"Textures and studs"}
+{"request":"Fix a stretched photo texture on the flanks","lesson":"3D-Model-Maker/Model-Trace/Texture-Checks.md","topic":"Textures and studs"}
+{"request":"Avoid UV bleeding and seams on a model","lesson":"3D-Model-Maker/Model-Trace/Texture-Checks.md","topic":"Textures and studs"}
+{"request":"Match the palette by material region","lesson":"3D-Model-Maker/Model-Trace/Texture-Checks.md","topic":"Textures and studs"}
+{"request":"Keep the same tile size on horns and claws","lesson":"3D-Model-Maker/Model-Trace/Texture-Checks.md","topic":"Textures and studs"}
+{"request":"The stud pattern disappears on the underside","lesson":"3D-Model-Maker/Model-Trace/Texture-Checks.md","topic":"Textures and studs"}

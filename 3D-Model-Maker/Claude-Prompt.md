@@ -9,6 +9,8 @@ Implement 3D Model Maker in Buildwind, my AI Roblox game maker. A creator should
 
 Work in the connected Buildwind app. Use https://github.com/Radin-dev1/RBXLVault/tree/main/3D-Model-Maker as a read-only specification. Read Styles.md, Style-Presets.json, Built-in-Blender.md, Workflow.md, Modeling-Prompts.md, references/README.md, examples/stud/README.md and examples/copperback/README.md. Inspect the relevant images. If you only have the vault, give me a short integration plan and identify the missing project access.
 
+For precise reference matching, read Model-Trace/SKILL.md and its linked lessons. Preserve a photo's perspective camera separately from the six approved design directions. Track measured, observed, inferred and unseen evidence. Compare and checkpoint each change, restore regressions and retest the final revision. Keep color, scale, hidden surfaces and Studio results separate from silhouette scores.
+
 Find the actual chat, upload, provider, job, Blender and Studio integration points. Reuse the existing UI and services. Implement one complete working path first, then cover the remaining cases below. Keep other features and existing Blender objects intact.
 
 BUILD ONE INTEGRATED WORKSPACE

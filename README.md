@@ -8,6 +8,15 @@ Feature plans and prompts for Buildwind, an AI Roblox game maker.
 
 Each feature keeps its original number and includes an example request and a check. A suggested first project combines **1 Auto Rigging**, **2 AI Animation** and **18 Playable Character Maker** to turn a model into a character you can control.
 
+## Map and model lessons
+
+| I want to… | Start here | Try an example |
+| --- | --- | --- |
+| Build a map from a brief or screenshot | [Map building](Map-Building/README.md) · [Claude prompt](Map-Building/Claude-Prompt.md) | [Check the shrine entrance](Map-Building/Shrine-Example.md) |
+| Make a 3D model match a reference | [Model matching](3D-Model-Maker/Model-Trace/README.md) · [Claude prompt](3D-Model-Maker/Model-Trace/Claude-Prompt.md) | [Keep metal hoops fitted to a barrel](3D-Model-Maker/Model-Trace/Barrel-Example.md) |
+
+[Find a lesson offline](Buildwind/Lesson-Search.md) using a request like “Make a garden path around the bridge” or “Fix the stripes on this model.” The finder can copy a lesson and a ready-to-use prompt for Claude.
+
 ## 3D Model Maker
 
 **[Copy the implementation prompt into Claude](3D-Model-Maker/Claude-Prompt.md)** with the Buildwind app project open. The vault contains the feature plan, [workflow](3D-Model-Maker/Workflow.md), [prompts for each modeling step](3D-Model-Maker/Modeling-Prompts.md) and [visual guide](3D-Model-Maker/references/README.md).

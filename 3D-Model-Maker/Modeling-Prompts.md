@@ -72,6 +72,8 @@ The app validates IDs, allowed operations, finite dimensions, parent cycles, loc
 
 ## 5. Diagnose a mismatch
 
+For a block-by-block reconstruction, use the [reference matching prompt](Model-Trace/Claude-Prompt.md) and the [comparison rules](Model-Trace/Compare-and-Repair.md) alongside this step.
+
 ```text
 Compare {approved_views} with {renders}, {part_masks}, {measurements} and {locks}. Identify the largest meaningful mismatch. First check camera settings and pose, then part count and side, silhouette, attachment, color and texture. Separate actual measurement from visual judgment.
 
